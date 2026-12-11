@@ -45,23 +45,22 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 
 <style>
 .head{border-bottom:1.5px dashed var(--line);padding-bottom:clamp(16px,2.5vw,28px)}
-.htop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.kicker{font-size:13px;font-weight:600;color:var(--ontint);background:var(--tint);padding:4px 12px;border-radius:999px}
+.htop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.kicker{display:inline-block;font-size:13px;font-weight:600;color:var(--ontint);background:var(--tint);padding:3px 11px;border-radius:999px;margin-right:10px;vertical-align:1px}
 .mode{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .mode svg{width:18px;height:18px}
-.brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px)}
 .brand svg{width:clamp(56px,7.5vw,92px);height:auto;flex:none;border-radius:22%;box-shadow:3px 3px 0 var(--shade);transform:rotate(-4deg)}
 .head h1{font-size:clamp(42px,7vw,80px);line-height:.95;margin:0;color:var(--acc);letter-spacing:-.01em}
 .hook{margin:0 0 6px;font-weight:700;font-size:clamp(19px,2.2vw,24px);color:var(--ink)}
 .hook::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;background:#D9A53A;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);vertical-align:2px}
 .line{margin:0;max-width:60ch;color:var(--mut);font-size:17px}
-.meta{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.meta{margin:12px 0 0;font-size:14px;color:var(--mut);line-height:2}
 .meta b{color:var(--moss)}
 @media(max-width:600px){.line{font-size:15px}.meta .k{display:none}}
 </style>
 <header class="band head"><div class="wrap">
-  <div class="htop"><span class="kicker">Pour les soirées sans plaid</span><button type="button" class="mode" id="modeBtn"></button></div>
-  <div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#A3245E"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div>
+  <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#A3245E"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><button type="button" class="mode" id="modeBtn"></button></div>
   <p class="hook">Ta pote qui connaît tous les bons plans culture.</p>
   <p class="line">Théâtre, concerts, conf’ et débats à Toulouse, gratuits ou à 20 € max. On épluche les agendas pour que tu n’aies plus d’excuse.</p>
   <p class="meta"><span id="stamp">Chargement de l'agenda…</span><span class="k" id="kpis"></span></p>
@@ -166,6 +165,19 @@ details[open]>summary .chev{transform:rotate(180deg)}
   .evmore{padding:12px 14px 14px}
   .pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px}
 }
+/* grille : plusieurs cartes par ligne sur grand écran */
+.wrap{max-width:1240px}
+.day{grid-template-columns:1fr;gap:10px;padding-top:12px}
+.dh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dh .num{font-size:40px}.dh small,.pill{margin:0}
+.evs{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:stretch}
+.ev>details>summary{height:100%}
+.ev:has(details[open]){grid-column:1/-1}
+.evh{grid-template-columns:minmax(0,1fr) 44px 18px;grid-template-areas:"tm sp ch" "mn sp ch";gap:2px 8px;padding:12px 10px 14px 16px;min-height:88px}
+.tm{display:flex;gap:6px;align-items:baseline;font-size:16px}.tm small{display:inline}
+.star{right:30px;top:50%;transform:translateY(-50%)}
+details[open] ~ .star{top:9px;transform:none}
+.evmore{padding:12px 16px 14px}
 </style>
 <main class="band" id="top"><div class="wrap">
   <div id="selBanner" class="sel" hidden></div>
