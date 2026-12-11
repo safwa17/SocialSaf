@@ -178,6 +178,33 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .star{right:30px;top:50%;transform:translateY(-50%)}
 details[open] ~ .star{top:9px;transform:none}
 .evmore{padding:12px 16px 14px}
+.evh{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"tm sp" "mn sp";padding:12px 8px 14px 16px;min-height:80px}
+.star{right:6px}
+.tm{font-size:15px}
+.nd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:2px}
+.evmore .desc{margin:0 0 10px}
+.info{margin:0 0 4px;font-size:15px;color:var(--mut)}.info b{color:var(--ink)}
+.ec{font-weight:700;color:var(--acc);font-size:15px}
+.active[hidden]{display:none}
+.pager{justify-content:center;gap:14px}
+.wk{display:grid;text-align:center;min-width:170px}.wk b{font-size:16px}.wk small{color:var(--mut);font-size:13px}
+.notes summary{list-style:none;cursor:pointer}.notes summary::-webkit-details-marker{display:none}
+.notes summary h2{display:inline;font-size:20px}
+.notes summary::after{content:" +";color:var(--acc);font-weight:700}.notes details[open] summary::after{content:" −"}
+.notes ul{margin-top:12px}
+.evh{grid-template-areas:"tm sp" "mn sp" "mo sp"}
+.mo{grid-area:mo;display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;font-weight:700;color:var(--acc);justify-self:start;padding:2px 8px 2px 10px;border-radius:999px;background:var(--soft)}
+.mo .chev{width:16px;height:16px;color:var(--acc);margin:0}
+.m2{display:none}details[open] .m1{display:none}details[open] .m2{display:inline}
+.ev:hover{border-color:var(--acc)}
+.ev:hover .mo{background:var(--acc);color:var(--onacc)}.ev:hover .mo .chev{color:var(--onacc)}
+/* bandeau : hiérarchie */
+.head h1{font-size:clamp(40px,6vw,68px)}
+.hook{font-size:clamp(17px,1.6vw,19px);font-weight:600;margin:6px 0 4px}
+.hook::after{width:11px;height:11px;margin-left:6px}
+.line{font-size:15px;max-width:58ch}
+.meta{font-size:13px;margin-top:8px}
+@media(max-width:600px){.line{font-size:14px}}
 </style>
 <main class="band" id="top"><div class="wrap">
   <div id="selBanner" class="sel" hidden></div>
@@ -199,8 +226,8 @@ details[open] ~ .star{top:9px;transform:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.on{opacity:1}
 </style>
-<section class="notes band"><div class="wrap">
-  <h2>Comment lire cet agenda</h2>
+<section class="notes band"><div class="wrap"><details>
+  <summary><h2>Comment lire cet agenda</h2></summary>
   <ul>
     <li>L'agenda est mis à jour plusieurs fois par semaine : ajouts de dernière minute, annulations, séances complètes. La date de la dernière vérification est indiquée en haut. Vérifiez toujours la fiche avant de partir.</li>
     <li><b>Nouveau</b> : ajouté depuis votre dernière visite. <b>Prix non communiqué</b> : la fiche ne donne pas de prix, rien n'est deviné. <b>Horaire à confirmer</b> : la fiche ne précise pas l'heure de chaque séance.</li>
@@ -209,7 +236,7 @@ details[open] ~ .star{top:9px;transform:none}
     <li><b>Université populaire du Grand Toulouse</b> : accès par une adhésion annuelle de 25 € (gratuite pour étudiants, personnes sans emploi ou en situation de handicap). <b>Université populaire de philosophie</b> : 5 € la conférence pour les non-adhérents.</li>
     <li>Vacances scolaires de Noël, zone C (académie de Toulouse) : du samedi 19 décembre 2026 au lundi 4 janvier 2027.</li>
   </ul>
-</div></section>
+</details></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -318,15 +345,16 @@ function card(o){
   const e=o.e,expo=e.kind==='expo',k=e.id+'@'+(expo?'expo':o.d),on=favs.has(e.id);
   const oth=expo?[]:[...new Set(e.s.filter(s=>s[0]!==o.d&&s[0]>=TODAY).map(s=>fd(s[0],{day:'numeric',month:'short'})))];
   const same=expo?[]:e.s.filter(s=>s[0]===o.d&&s[1]!==o.a).map(s=>hm(s[1]));
-  const flag=e.r==='complet'?'<span class="flag full">Complet</span>':isNew(e)?'<span class="flag">Nouveau</span>':'';
-  const tm=expo?'Expo<small>→ '+esc(fd(e.to,{day:'numeric',month:'short'}))+'</small>':(o.a?hm(o.a):'—')+(o.b?`<small>→ ${hm(o.b)}</small>`:'');
+  const flag=e.r==='complet'?'<span class="flag full">Complet</span>':'';const dot=isNew(e)?'<i class="nd" title="Nouveau depuis votre dernière visite" aria-label="Nouveau"></i>':'';
+  const tm=expo?'Expo · jusqu’au '+esc(fd(e.to,{day:'numeric',month:'short'})):(o.a?hm(o.a):'Horaire à voir');
   return `<div class="ev" id="${esc(domId(k))}" data-k="${esc(k)}"><details class="evd"${openK.has(k)?' open':''}><summary class="evh">
-  <span class="tm">${tm}</span><span class="mn"><span class="tt">${esc(e.t)}</span><span class="sb">${esc(e.mode==='online'?'En ligne':e.v.split(',')[0])} · <b class="pr">${esc(priceShort(e))}</b>${flag}</span></span>${CHEV}</summary>
-  <div class="evmore"><p class="where">${esc(e.v)}${e.tc?' · horaire à confirmer':''}</p><p class="desc">${esc(e.d)}</p>
-  <div class="tags">${e.mode==='online'?'<span class="tag">En ligne</span>':e.mode==='hybride'?'<span class="tag">Sur place ou en visio</span>':''}${e.th.map(t=>`<span class="tag th-${esc(t)}">${esc(TH[t]||t)}</span>`).join('')}<span class="tag ${e.p?'price':'warn'}">${esc(priceTxt(e))}</span><span class="tag ${e.r==='complet'?'warn':''}">${esc(RS[e.r]||e.r)}</span></div>
-  ${same.length?`<p class="also">Autres séances ce jour : ${esc(same.join(', '))}</p>`:''}${oth.length?`<p class="also">Aussi le ${esc(oth.join(', '))}</p>`:''}
+  <span class="tm">${tm}</span><span class="mn"><span class="tt">${dot}${esc(e.t)}</span><span class="sb">${esc(e.mode==='online'?'En ligne':e.v.split(',')[0])} · <b class="pr">${esc(priceShort(e))}</b>${flag}</span></span><span class="mo"><span class="m1">Détails</span><span class="m2">Réduire</span>${CHEV}</span></summary>
+  <div class="evmore"><p class="desc">${esc(e.d)}</p>
+  <p class="info"><b>${o.a?hm(o.a)+(o.b?' → '+hm(o.b):''):expo?'Jusqu’au '+esc(fd(e.to,{day:'numeric',month:'long'})):'Horaire non communiqué'}</b>${e.tc?' (à confirmer)':''} · ${esc(e.v)}${e.mode==='hybride'?' · aussi en visio':''}</p>
+  <p class="info">${esc(priceTxt(e))} · ${esc(RS[e.r]||e.r)}</p>
+  ${same.length?`<p class="info">Autres séances ce jour : ${esc(same.join(', '))}</p>`:''}${oth.length?`<p class="info">Aussi le ${esc(oth.join(', '))}</p>`:''}
   ${actions(o,k)}
-  <p class="src"><a href="${esc(e.u)}" target="_blank" rel="noopener">Voir la fiche sur ${esc(e.src)} ↗</a> · vérifiée le ${esc(fd(e.chk||TODAY,{day:'numeric',month:'short'}))}</p></div></details>
+  <p class="src"><a href="${esc(e.u)}" target="_blank" rel="noopener">Voir la fiche officielle ↗</a></p></div></details>
   <button type="button" class="star" data-act="fav" aria-pressed="${on}" aria-label="${on?'Retirer des favoris':'Ajouter aux favoris'}" title="${on?'Retirer des favoris':'Ajouter aux favoris'}">${STAR}</button></div>`;
 }
 function activeChips(){const L=[],lab=(arr,v)=>(arr.find(x=>x[0]===v)||[,v])[1];
@@ -368,18 +396,18 @@ function render(){
   if(page>=weeks.length)page=Math.max(0,weeks.length-1);
   const cur=weeks[page];
   const total=ids.size+expos.length,free=[...ids].filter(i=>E[i].p&&E[i].p[1]===0).length;
-  $('kpis').textContent=` · ${total} sorties dont ${free} gratuites`;
+  
   const ac=activeChips();
-  $('active').innerHTML=`<span class="n">${total} sortie${total>1?'s':''}</span>`+ac.map(([k,l])=>`<button type="button" class="af" data-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('')+(ac.length>1?'<button type="button" class="lnk" data-clear="*">Tout effacer</button>':'');
+  $('active').hidden=!ac.length;$('active').innerHTML=`<span class="n">${total} sortie${total>1?'s':''}</span>`+ac.map(([k,l])=>`<button type="button" class="af" data-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('')+(ac.length>1?'<button type="button" class="lnk" data-clear="*">Tout effacer</button>':'');
   const wexp=cur?expos.filter(e=>e.from<=add(cur.w,6)&&e.to>=cur.w):expos;
-  const head=wexp.length?`<section class="day"><div class="dh"><span class="num">∞</span><small>en continu</small></div><div class="evs">${wexp.map(e=>card({e,d:'expo'})).join('')}</div></section>`:'';
+  const head=wexp.length?`<section class="day"><div class="dh"><small class="ec">En ce moment</small></div><div class="evs">${wexp.map(e=>card({e,d:'expo'})).join('')}</div></section>`:'';
   $('list').innerHTML=(cur||wexp.length)?head+(cur?cur.days.map(d=>{const v=d>=VAC[0]&&d<=VAC[1];
-    return `<section class="day"><div class="dh"><span class="num">${pd(d).getDate()}</span><small>${esc(fd(d,{weekday:'long'})+' · '+fd(d,{month:'long'}))}</small>${d===TODAY?'<span class="pill">Aujourd’hui</span>':v?'<span class="pill">Vacances</span>':''}</div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
+    return `<section class="day"><div class="dh"><span class="num">${pd(d).getDate()}</span><small>${esc(fd(d,{weekday:'long'}))}</small>${d===TODAY?'<span class="pill">Aujourd’hui</span>':v?'<span class="pill">Vacances</span>':''}</div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
    :`<div class="empty"><p>Aucune sortie ne correspond à ces filtres.</p><button class="chip" type="button" data-clear="*">Réinitialiser les filtres</button></div>`;
   const pg=$('pager');pg.hidden=!weeks.length;
   if(weeks.length){const rng=w=>{const ds=w.days;return fd(ds[0],{day:'numeric',month:'short'})+(ds.length>1?' – '+fd(ds[ds.length-1],{day:'numeric',month:'short'}):'')};
     const nOcc=cur.days.reduce((s,d)=>s+gr[d].length,0);
-    pg.innerHTML=`<button class="pg" data-p="${page-1}" ${page===0?'disabled':''}>← Précédente</button><div class="weeks">${weeks.map((w,i)=>`<button class="pg" data-p="${i}" ${i===page?'aria-current="page"':''}>${esc(weekLabel(w.w))}</button>`).join('')}</div><button class="pg" data-p="${page+1}" ${page===weeks.length-1?'disabled':''}>Suivante →</button><span class="pinfo">${esc(weekLabel(cur.w))} · ${esc(rng(cur))} · ${nOcc} séance${nOcc>1?'s':''}</span>`}
+    pg.innerHTML=`<button class="pg" data-p="${page-1}" ${page===0?'disabled':''} aria-label="Semaine précédente">←</button><span class="wk"><b>${esc(weekLabel(cur.w))}</b><small>${esc(rng(cur))}</small></span><button class="pg" data-p="${page+1}" ${page===weeks.length-1?'disabled':''} aria-label="Semaine suivante">${page===weeks.length-1?'→':esc(weekLabel(weeks[page+1].w))+' →'}</button>`}
   if(focusKey){const el=document.getElementById(domId(focusKey));if(el){el.classList.add('hl');const d=el.querySelector('details.evd');if(d){d.open=true;openK.add(focusKey)}setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60)}focusKey=null}
 }
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
