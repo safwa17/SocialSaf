@@ -216,6 +216,13 @@ details[open] ~ .star{top:9px;transform:none}
 .line{font-size:15px;max-width:58ch}
 .meta{font-size:13px;margin-top:8px}
 @media(max-width:600px){.line{font-size:14px}}
+/* pleine largeur sur grand écran */
+.wrap{max-width:1680px}
+.line{max-width:80ch}
+.notes .wrap ul{max-width:none;columns:2 420px;column-gap:56px}.notes .wrap li{break-inside:avoid}
+.pager{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.pg{min-width:44px}
+@media(max-width:600px){.nl{display:none}.wk{min-width:0}}
 </style>
 <main class="band" id="top"><div class="wrap">
   <div id="selBanner" class="sel" hidden></div>
@@ -418,7 +425,7 @@ function render(){
   const pg=$('pager');pg.hidden=!weeks.length;
   if(weeks.length){const rng=w=>{const ds=w.days;return fd(ds[0],{day:'numeric',month:'short'})+(ds.length>1?' – '+fd(ds[ds.length-1],{day:'numeric',month:'short'}):'')};
     const nOcc=cur.days.reduce((s,d)=>s+gr[d].length,0);
-    pg.innerHTML=`<button class="pg" data-p="${page-1}" ${page===0?'disabled':''} aria-label="Semaine précédente">←</button><span class="wk"><b>${esc(weekLabel(cur.w))}</b><small>${esc(rng(cur))}</small></span><button class="pg" data-p="${page+1}" ${page===weeks.length-1?'disabled':''} aria-label="Semaine suivante">${page===weeks.length-1?'→':esc(weekLabel(weeks[page+1].w))+' →'}</button>`}
+    pg.innerHTML=`<button class="pg" data-p="${page-1}" ${page===0?'disabled':''} aria-label="Semaine précédente">←</button><span class="wk"><b>${esc(weekLabel(cur.w))}</b><small>${esc(rng(cur))}</small></span><button class="pg" data-p="${page+1}" ${page===weeks.length-1?'disabled':''} aria-label="Semaine suivante">${page===weeks.length-1?'→':'<span class="nl">'+esc(weekLabel(weeks[page+1].w))+' </span>→'}</button>`}
   if(focusKey){const el=document.getElementById(domId(focusKey));if(el){el.classList.add('hl');const d=el.querySelector('details.evd');if(d){d.open=true;openK.add(focusKey)}setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60)}focusKey=null}
 }
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
