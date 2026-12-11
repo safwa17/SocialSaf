@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorties à Toulouse</title>
-<meta name="claude:search" content="Agenda filtrable et paginé de sorties culturelles, scientifiques et socio-politiques à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum, mis à jour chaque jour. On filtre par moment, thème, budget, format et réservation, avec un encart pour les 48 prochaines heures et les nouveautés. Page crème, acier et violet, bandeau en ciel étoilé au-dessus des toits de Toulouse, titres arrondis et petites animations.">
+<meta name="claude:search" content="Agenda filtrable et paginé de sorties culturelles, scientifiques et socio-politiques à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum, mis à jour chaque jour. On filtre par moment, thème, budget, format et réservation, avec un encart pour les 48 prochaines heures et les nouveautés. Page crème fantaisiste, mousse, framboise, lilas et or, bandeau de ciel au crépuscule avec spirales, étoiles et guirlande de lanternes, petites animations.">
 <meta property="og:title" content="Sorties à Toulouse, gratuites ou à 20 € max">
 <meta property="og:description" content="Scène, musique, sciences & idées, société et politique : agenda filtrable mis à jour chaque jour.">
 <meta property="og:image" content="https://safwa17.github.io/SocialSaf/social-preview.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700,100,1;1,9..144,700,100,1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandiflora+One&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700,100,1;1,9..144,700,100,1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: joyeux mais fiable, un programme qu'on a envie d'ouvrir le soir
-   IDEA: une affiche de cinéma de quartier : ciel étoilé sur les toits, billets posés sur une table crème
-   PICTURE: bandeau de nuit étoilée avec la silhouette des toits et d'un clocher ; cartes « billets » à ombre décalée
-   COLOUR+TYPE: crème, acier (bleu-gris) et violet, citron crème pour les prix ; Shrikhand (titre), Fraunces douce (chiffres), Instrument Sans
-   LAYOUT: bandeau ciel, encart 48 h, filtres, liste paginée par jours entiers, notes */
+/* VOICE: fantaisiste et chaleureux, une invitation plutôt qu'un tableau de bord
+   IDEA: un jardin d'été au crépuscule : guirlande de lanternes, spirales dorées, étoiles qui scintillent
+   PICTURE: bandeau ciel mauve-rose avec spirales, lanternes qui se balancent, feuillages mousse au premier plan
+   COLOUR+TYPE: crème, mousse/olive, framboise, lilas, or ; Grandiflora One (titre), Fraunces douce (chiffres), Instrument Sans
+   LAYOUT: bandeau, encart 48 h, filtres, liste paginée par jours entiers, notes */
 :root{color-scheme:light dark;
---bg:light-dark(#F7F1E1,#131722);--card:light-dark(#FFFCF4,#1D2230);--ink:light-dark(#1F2635,#F2ECDD);
---mut:light-dark(#56627A,#B8C2D1);--line:light-dark(#DCD5C3,#323A4D);
---vio:light-dark(#6A3FA6,#C6AAF2);--onvio:light-dark(#FFFFFF,#131722);
---jam:light-dark(#4A5B74,#AFC0D6);--steel:light-dark(#4A5B74,#8FA3BF);--steel-l:light-dark(#C7D0DC,#2C3446);
---cream:#F2E6A7;--oncream:#3A1026;--soft:light-dark(#EEE7F6,#1A1E2B);--tint:light-dark(#E5EAF0,#262D3D)}
+--bg:light-dark(#FBF3E6,#2E2338);--card:light-dark(#FFFAF2,#3A2C46);--ink:light-dark(#3A2335,#F8EEE3);
+--mut:light-dark(#6B5363,#DCCBD6);--line:light-dark(#ECDCCB,#54425F);
+--vio:light-dark(#7B4BA8,#D6BAF4);--onvio:light-dark(#FFFFFF,#2E2338);
+--jam:light-dark(#A3245E,#F6A3C6);--steel:light-dark(#5E6B22,#C8D48A);--steel-l:light-dark(#E8D6F1,#4C3B5C);
+--cream:#F6DE9A;--oncream:#4A2A0C;--soft:light-dark(#FBE6EE,#3B2A42);--tint:light-dark(#E8EDCF,#3E4630)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1{font-family:Shrikhand,Georgia,serif;font-weight:400}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg opacity='.22'%3E%3Cpath d='M30 22l2.5 7.5L40 32l-7.5 2.5L30 42l-2.5-7.5L20 32l7.5-2.5z' fill='%23E0A93B'/%3E%3Cpath d='M130 110l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' fill='%23D9709E'/%3E%3Ccircle cx='95' cy='45' r='2' fill='%239C6BB8'/%3E%3Ccircle cx='50' cy='140' r='1.6' fill='%238A9A3B'/%3E%3Cpath d='M150 30c6 0 6 8 0 8s-8-10 2-12 14 10 4 16' fill='none' stroke='%23E0A93B' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Grandiflora One",Fraunces,Georgia,serif;font-weight:400}
 h2,.num,.tm{font-family:Fraunces,Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"WONK" 1}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-12deg)}100%{transform:scale(1)}}
 @keyframes squish{0%{transform:scale(1)}50%{transform:scale(.93)}100%{transform:scale(1)}}
@@ -40,31 +40,46 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
 <body>
 
 <style>
-header{position:relative;overflow:hidden;background:#232847;color:#FFF8E6;isolation:isolate}
-.sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% -10%,#3D3570 0,transparent 60%),linear-gradient(#1C2140,#2E3560 70%,#4A4E7A)}
-.st{position:absolute;border-radius:50%;background:#FFF8E6;animation:tw var(--d) ease-in-out var(--l) infinite}
-@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.shoot{position:absolute;top:18%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#F2E6A7);border-radius:2px;transform:rotate(-14deg);animation:shoot 9s linear 2s infinite;opacity:0}
-@keyframes shoot{0%{transform:translateX(0) rotate(-14deg);opacity:0}2%{opacity:1}9%{transform:translateX(70vw) rotate(-14deg);opacity:0}100%{opacity:0}}
-.moon{position:absolute;right:max(6vw,24px);top:26px;width:64px;height:64px;border-radius:50%;background:#F2E6A7;box-shadow:0 0 40px 8px rgba(242,230,167,.25),inset -10px -6px 0 rgba(198,170,242,.35)}
-.skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,11vw,130px);z-index:-1}
-.hero{position:relative;padding-bottom:clamp(90px,12vw,150px)}
-.kicker{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:#232847;background:#C6AAF2;padding:4px 12px;border-radius:999px;transform:rotate(-2deg)}
-header h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;text-wrap:balance;color:#FFF8E6;text-shadow:4px 4px 0 #6A3FA6}
-header h1 span{color:#F2E6A7}
-header p{margin:0;max-width:62ch;color:#DDE3EE}
-.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:#F2E6A7;color:#3A1026;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;box-shadow:3px 3px 0 #6A3FA6}
-.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px;color:#DDE3EE}
-.kpis b{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:32px;display:block;line-height:1;color:#FFF8E6}
-@media(max-width:600px){.moon{width:42px;height:42px;top:18px}}
+header{position:relative;overflow:hidden;color:#FFF7EA;isolation:isolate;background:linear-gradient(#5F4796 0%,#8657A6 45%,#B865A2 72%,#E58F96 88%,#F2B878 100%)}
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sp{position:absolute;background:#FFE9A8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw var(--d) ease-in-out var(--l) infinite}
+.dot{position:absolute;border-radius:50%;background:#FFF3D6;animation:tw var(--d) ease-in-out var(--l) infinite}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.swirl{position:absolute;fill:none;stroke-linecap:round;opacity:.45;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moon{position:absolute;right:max(7vw,24px);top:96px;width:60px;height:60px;border-radius:50%;box-shadow:-14px 8px 0 0 #FFE29A;transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(255,226,154,.6))}
+.garland{position:absolute;left:0;right:0;top:0;width:100%;height:120px;z-index:-1}
+.lant{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.85}}
+.meadow{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(80px,12vw,140px);z-index:-1}
+.hero{position:relative;padding-top:clamp(70px,8vw,96px);padding-bottom:clamp(100px,13vw,160px)}
+.kicker{display:inline-block;margin:0 0 12px;font-size:14px;font-weight:600;color:#4E5A16;background:#E3EBB9;padding:4px 12px;border-radius:999px;transform:rotate(-2deg);box-shadow:2px 2px 0 #A3245E}
+header h1{font-size:clamp(44px,7.5vw,84px);line-height:1;margin:0 0 14px;text-wrap:balance;color:#FFF7EA;text-shadow:3px 3px 0 #A3245E,6px 6px 0 rgba(94,107,34,.55)}
+header h1 span{color:#FFE29A}
+header p{margin:0;max-width:62ch;color:#FFEFF6}
+.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:#FFF7EA;color:#5B2A6E;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;box-shadow:3px 3px 0 #A3245E}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;font-size:15px;color:#FFEFF6}
+.kpis b{font-family:Fraunces,Georgia,serif;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:34px;display:block;line-height:1;color:#FFE29A}
+@media(max-width:600px){.moon{width:40px;height:40px;top:70px}.garland{height:70px}.sp{opacity:.6}}
 </style>
 <header>
-  <div class="sky" id="sky" aria-hidden="true"><span class="shoot"></span></div>
+  <div class="sky" id="sky" aria-hidden="true">
+    <svg class="swirl" style="left:58%;top:18%;width:160px;height:160px" viewBox="-60 -60 120 120"><path stroke="#FFE29A" stroke-width="2.2" d="M0 0c4 0 5 6 0 7s-10-4-9-11 10-12 18-8 13 15 8 24-19 14-29 9-17-19-12-31 21-20 35-16"/></svg>
+    <svg class="swirl" style="left:84%;top:52%;width:110px;height:110px;animation-direction:reverse" viewBox="-60 -60 120 120"><path stroke="#F9C3DA" stroke-width="2.4" d="M0 0c4 0 5 6 0 7s-10-4-9-11 10-12 18-8 13 15 8 24-19 14-29 9-17-19-12-31 21-20 35-16"/></svg>
+    <svg class="swirl" style="left:38%;top:62%;width:90px;height:90px" viewBox="-60 -60 120 120"><path stroke="#D8E39A" stroke-width="2.4" d="M0 0c4 0 5 6 0 7s-10-4-9-11 10-12 18-8 13 15 8 24-19 14-29 9-17-19-12-31 21-20 35-16"/></svg>
+  </div>
+  <svg class="garland" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path d="M-10 10 Q150 70 300 30 T600 30 T900 30 T1210 20" fill="none" stroke="#3E4A16" stroke-width="2" opacity=".7"/>
+    <g id="lanterns"></g>
+  </svg>
   <div class="moon" aria-hidden="true"></div>
-  <svg class="skyline" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#353B66" d="M0 130V78h40V62h30v16h26V50h22v28h40V66h34v-8h18v20h30V56h24v22h46V60h20V44h14v16h22v18h36V64h28v14h40V52h26v26h30V70h44V58h18v20h36V48h26v30h40V62h30v16h34V54h22v24h38V66h26v12h40V56h30v22h26V68h34v62z"/>
-    <path fill="#1A1E38" d="M0 130V96h60V84h36v12h44V80h28v16h50V88h40v-8h30v16h46V74h20v22h34V90h40V78h36v18h30V86h46v10h26V64l8-6v-14l6-6v-16l5-10 5 10v16l6 6v14l8 6v32h34V84h44v12h38V76h28v20h42V88h36v8h30V80h40v16h44V86h38v10h30V82h48v14h40V88h46H1200V130z"/>
-    <g fill="#F2E6A7" opacity=".85"><rect x="72" y="90" width="5" height="6"/><rect x="186" y="92" width="5" height="6"/><rect x="300" y="96" width="5" height="6"/><rect x="452" y="84" width="5" height="6"/><rect x="590" y="70" width="4" height="7"/><rect x="742" y="90" width="5" height="6"/><rect x="866" y="94" width="5" height="6"/><rect x="1010" y="98" width="5" height="6"/><rect x="1120" y="90" width="5" height="6"/></g>
+  <svg class="meadow" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#8E6AA8" d="M0 140V92h50V80h30v12h40V70h24v22h46V84h36V66h18v18h44V76h40v16h36V60l6-6V42l5-8 5 8v12l6 6v32h40V80h50v12h44V74h30v18h46V82h40v10h40V70h28v22h50V84h44v8h38V76h36v16h44V86h34v6h40V78h50V140z" opacity=".75"/>
+    <path fill="#9AAA4E" d="M0 140V104c60-24 120-26 180-10s120 18 190 0 150-26 220-8 130 22 200 4 150-20 220-4 130 16 190 2v52z"/>
+    <path fill="#6E7B2E" d="M0 140v-20c80-18 160-16 240 0s170 12 250-6 170-14 250 2 160 14 240-2 150-8 220 6v20z"/>
+    <g id="flowers"></g>
   </svg>
   <div class="wrap band hero">
     <p class="kicker">Gratuit ou 20 € max · Toulouse</p>
@@ -171,6 +186,12 @@ details.more summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:
 .dh .num{font-style:italic;color:var(--vio)}
 .tm{color:var(--steel)}
 .tag.th{background:var(--tint)}
+.th-scene{background:light-dark(#F9D6E5,#5A2A44)!important;color:light-dark(#8A1E50,#FFD3E6)}
+.th-musique{background:light-dark(#E9DBF6,#45315C)!important;color:light-dark(#5B3488,#E6D3FA)}
+.th-idees{background:light-dark(#E5EBC6,#3E4628)!important;color:light-dark(#4E5A16,#E2EBB4)}
+.th-societe{background:light-dark(#F8E3B6,#56401E)!important;color:light-dark(#7A4E08,#FBE3B0)}
+.soon{background:var(--soft)!important}
+.ev{border-radius:16px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .act{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;list-style:none}
 .act::-webkit-details-marker{display:none}.act:hover{border-color:var(--vio)}
@@ -288,7 +309,7 @@ function card(o){
   return `<article class="ev" id="${esc(domId(e.id+'@'+o.d))}" data-k="${esc(e.id+'@'+o.d)}"><div class="tm">${o.a?hm(o.a):'—'}${o.b?`<small>→ ${hm(o.b)}</small>`:''}${e.tc?'<small>à confirmer</small>':''}</div><div>
   <h3><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>
   <p class="where">${esc(e.v)}</p><p class="desc">${esc(e.d)}</p>
-  <div class="tags">${isNew(e)?'<span class="tag new">Nouveau</span>':''}${e.mode==='online'?'<span class="tag new">En ligne</span>':e.mode==='hybride'?'<span class="tag new">Sur place ou en visio</span>':''}${e.th.map(t=>`<span class="tag th">${esc(TH[t]||t)}</span>`).join('')}
+  <div class="tags">${isNew(e)?'<span class="tag new">Nouveau</span>':''}${e.mode==='online'?'<span class="tag new">En ligne</span>':e.mode==='hybride'?'<span class="tag new">Sur place ou en visio</span>':''}${e.th.map(t=>`<span class="tag th th-${esc(t)}">${esc(TH[t]||t)}</span>`).join('')}
   <span class="tag ${e.p?'price':'warn'}">${esc(priceTxt(e))}</span>
   <span class="tag ${e.r==='complet'?'warn':''}">${esc(RS[e.r]||e.r)}</span>${e.tc?'<span class="tag warn">Horaire à confirmer</span>':''}</div>
   ${same.length?`<p class="also">Autres séances ce jour : ${esc(same.join(', '))}</p>`:''}${oth.length?`<p class="also">Aussi le ${esc(oth.join(', '))}</p>`:''}
@@ -396,7 +417,13 @@ $('list').addEventListener('click',async ev=>{
 document.addEventListener('toggle',ev=>{const t=ev.target;if(t.matches&&t.matches('details.menu')&&t.open)document.querySelectorAll('details.menu[open]').forEach(x=>{if(x!==t)x.removeAttribute('open')})},true);
 document.addEventListener('click',ev=>{if(!ev.target.closest('details.menu'))document.querySelectorAll('details.menu[open]').forEach(x=>x.removeAttribute('open'))});
 addEventListener('hashchange',()=>{readHash();page=1;render()});
-{const sky=$('sky');let s='';for(let i=0;i<80;i++){const z=(Math.random()*2+1).toFixed(1);s+=`<span class="st" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*72).toFixed(2)}%;width:${z}px;height:${z}px;--d:${(2+Math.random()*4).toFixed(1)}s;--l:${(-Math.random()*5).toFixed(1)}s"></span>`}sky.insertAdjacentHTML('beforeend',s)}
+{const L=$('lanterns'),cols=['#FFD27A','#F59AC0','#C9A6F0','#D6E48A','#FFB38A'];let g='';
+  for(let i=0;i<13;i++){const x=40+i*92,y=(i%3===0?44:i%3===1?36:40)+(i%2?6:0),c=cols[i%cols.length];
+    g+=`<g class="lant" style="animation-delay:${(-i*0.37).toFixed(2)}s"><line x1="${x}" y1="${y-14}" x2="${x}" y2="${y}" stroke="#3E4A16" stroke-width="1.5"/><circle class="glow" cx="${x}" cy="${y+12}" r="20" fill="${c}" opacity=".5" style="animation-delay:${(-i*0.5).toFixed(1)}s"/><ellipse cx="${x}" cy="${y+12}" rx="10" ry="12" fill="${c}"/><rect x="${x-4}" y="${y-2}" width="8" height="4" rx="1" fill="#5E6B22"/></g>`}
+  L.innerHTML=g;
+  const F=$('flowers');let f='';for(let i=0;i<34;i++){const x=Math.random()*1200,y=112+Math.random()*24,c=['#F59AC0','#FFD27A','#FFF4E0','#C9A6F0'][i%4];f+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(2+Math.random()*2.5).toFixed(1)}" fill="${c}"/>`}F.innerHTML=f}
+{const sky=$('sky');let s='';for(let i=0;i<46;i++){const z=(6+Math.random()*10).toFixed(0);s+=`<span class="sp" style="left:${(52+Math.random()*46).toFixed(2)}%;top:${(18+Math.random()*58).toFixed(2)}%;width:${z}px;height:${z}px;--d:${(2.5+Math.random()*3.5).toFixed(1)}s;--l:${(-Math.random()*5).toFixed(1)}s;${i%4===0?'background:#F9C3DA;':''}"></span>`}
+  for(let i=0;i<40;i++){const z=(Math.random()*2+1).toFixed(1);s+=`<span class="dot" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*72).toFixed(2)}%;width:${z}px;height:${z}px;--d:${(2+Math.random()*4).toFixed(1)}s;--l:${(-Math.random()*5).toFixed(1)}s"></span>`}sky.insertAdjacentHTML('beforeend',s)}
 
 Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.json()),fetch('meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])
 .then(([ev,meta])=>{
