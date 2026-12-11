@@ -4,29 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorties à Toulouse</title>
-<meta name="claude:search" content="Agenda filtrable et paginé de sorties culturelles, scientifiques et socio-politiques à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum, mis à jour chaque jour. On filtre par moment, thème, budget, format et réservation, avec un encart pour les 48 prochaines heures et les nouveautés. Page claire violette, touches prune et crème, dates en grands chiffres.">
+<meta name="claude:search" content="Agenda filtrable et paginé de sorties culturelles, scientifiques et socio-politiques à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum, mis à jour chaque jour. On filtre par moment, thème, budget, format et réservation, avec un encart pour les 48 prochaines heures et les nouveautés. Page crème, acier et violet, bandeau en ciel étoilé au-dessus des toits de Toulouse, titres arrondis et petites animations.">
 <meta property="og:title" content="Sorties à Toulouse, gratuites ou à 20 € max">
 <meta property="og:description" content="Scène, musique, sciences & idées, société et politique : agenda filtrable mis à jour chaque jour.">
 <meta property="og:image" content="https://safwa17.github.io/SocialSaf/social-preview.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700,100,1;1,9..144,700,100,1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: programme municipal net et pratique, lu vite entre deux rendez-vous
-   IDEA: le panneau des « départs » d'une gare : ce qui part bientôt d'abord, puis la feuille de route
-   PICTURE: la liste elle-même, grands numéros de jour en marge, encart « dans les 48 h »
-   COLOUR+TYPE: violette de Toulouse en dominante, prune Blackberry Jam et crème Lemon Cream en secondaires; Archivo large + Instrument Sans
-   LAYOUT: bandeau, encart 48 h, filtres, liste paginée par jours entiers, notes */
+/* VOICE: joyeux mais fiable, un programme qu'on a envie d'ouvrir le soir
+   IDEA: une affiche de cinéma de quartier : ciel étoilé sur les toits, billets posés sur une table crème
+   PICTURE: bandeau de nuit étoilée avec la silhouette des toits et d'un clocher ; cartes « billets » à ombre décalée
+   COLOUR+TYPE: crème, acier (bleu-gris) et violet, citron crème pour les prix ; Shrikhand (titre), Fraunces douce (chiffres), Instrument Sans
+   LAYOUT: bandeau ciel, encart 48 h, filtres, liste paginée par jours entiers, notes */
 :root{color-scheme:light dark;
---bg:light-dark(#FBF9F4,#170C13);--card:light-dark(#FFFFFF,#241420);--ink:light-dark(#22101A,#F5EEF4);
---mut:light-dark(#5F4A57,#CDBBC7);--line:light-dark(#E4DCE2,#3D2836);
---vio:light-dark(#55308F,#C3A9F0);--onvio:light-dark(#FFFFFF,#170C13);
---jam:light-dark(#3A1026,#E9B9CF);--cream:#F2E6A7;--oncream:#3A1026;--soft:light-dark(#F1ECF6,#20121C)}
+--bg:light-dark(#F7F1E1,#131722);--card:light-dark(#FFFCF4,#1D2230);--ink:light-dark(#1F2635,#F2ECDD);
+--mut:light-dark(#56627A,#B8C2D1);--line:light-dark(#DCD5C3,#323A4D);
+--vio:light-dark(#6A3FA6,#C6AAF2);--onvio:light-dark(#FFFFFF,#131722);
+--jam:light-dark(#4A5B74,#AFC0D6);--steel:light-dark(#4A5B74,#8FA3BF);--steel-l:light-dark(#C7D0DC,#2C3446);
+--cream:#F2E6A7;--oncream:#3A1026;--soft:light-dark(#EEE7F6,#1A1E2B);--tint:light-dark(#E5EAF0,#262D3D)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num,.tm{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:800}
+h1{font-family:Shrikhand,Georgia,serif;font-weight:400}
+h2,.num,.tm{font-family:Fraunces,Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"WONK" 1}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-12deg)}100%{transform:scale(1)}}
+@keyframes squish{0%{transform:scale(1)}50%{transform:scale(.93)}100%{transform:scale(1)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
 a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
 .band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -35,19 +40,40 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline
 <body>
 
 <style>
-header{background:#4A2A80;color:#fff}
-header h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-header p{margin:0;max-width:66ch;color:#E9E0F7}
-.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:#F2E6A7;color:#3A1026;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px;color:#E9E0F7}
-.kpis b{font-family:Archivo,sans-serif;font-stretch:112%;font-size:28px;display:block;line-height:1;color:#fff}
+header{position:relative;overflow:hidden;background:#232847;color:#FFF8E6;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% -10%,#3D3570 0,transparent 60%),linear-gradient(#1C2140,#2E3560 70%,#4A4E7A)}
+.st{position:absolute;border-radius:50%;background:#FFF8E6;animation:tw var(--d) ease-in-out var(--l) infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.shoot{position:absolute;top:18%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#F2E6A7);border-radius:2px;transform:rotate(-14deg);animation:shoot 9s linear 2s infinite;opacity:0}
+@keyframes shoot{0%{transform:translateX(0) rotate(-14deg);opacity:0}2%{opacity:1}9%{transform:translateX(70vw) rotate(-14deg);opacity:0}100%{opacity:0}}
+.moon{position:absolute;right:max(6vw,24px);top:26px;width:64px;height:64px;border-radius:50%;background:#F2E6A7;box-shadow:0 0 40px 8px rgba(242,230,167,.25),inset -10px -6px 0 rgba(198,170,242,.35)}
+.skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,11vw,130px);z-index:-1}
+.hero{position:relative;padding-bottom:clamp(90px,12vw,150px)}
+.kicker{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:#232847;background:#C6AAF2;padding:4px 12px;border-radius:999px;transform:rotate(-2deg)}
+header h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;text-wrap:balance;color:#FFF8E6;text-shadow:4px 4px 0 #6A3FA6}
+header h1 span{color:#F2E6A7}
+header p{margin:0;max-width:62ch;color:#DDE3EE}
+.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:18px;background:#F2E6A7;color:#3A1026;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;box-shadow:3px 3px 0 #6A3FA6}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:15px;color:#DDE3EE}
+.kpis b{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:32px;display:block;line-height:1;color:#FFF8E6}
+@media(max-width:600px){.moon{width:42px;height:42px;top:18px}}
 </style>
-<header class="band"><div class="wrap">
-  <h1>Sorties à Toulouse, gratuites ou à 20 € max</h1>
-  <p>Scène, musique, sciences et idées, société et politique. Chaque ligne renvoie à la fiche précise de l'événement ; une heure ou un prix non publiés restent signalés comme tels.</p>
-  <span class="stamp" id="stamp">Chargement de l'agenda…</span>
-  <div class="kpis" id="kpis"></div>
-</div></header>
+<header>
+  <div class="sky" id="sky" aria-hidden="true"><span class="shoot"></span></div>
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="skyline" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#353B66" d="M0 130V78h40V62h30v16h26V50h22v28h40V66h34v-8h18v20h30V56h24v22h46V60h20V44h14v16h22v18h36V64h28v14h40V52h26v26h30V70h44V58h18v20h36V48h26v30h40V62h30v16h34V54h22v24h38V66h26v12h40V56h30v22h26V68h34v62z"/>
+    <path fill="#1A1E38" d="M0 130V96h60V84h36v12h44V80h28v16h50V88h40v-8h30v16h46V74h20v22h34V90h40V78h36v18h30V86h46v10h26V64l8-6v-14l6-6v-16l5-10 5 10v16l6 6v14l8 6v32h34V84h44v12h38V76h28v20h42V88h36v8h30V80h40v16h44V86h38v10h30V82h48v14h40V88h46H1200V130z"/>
+    <g fill="#F2E6A7" opacity=".85"><rect x="72" y="90" width="5" height="6"/><rect x="186" y="92" width="5" height="6"/><rect x="300" y="96" width="5" height="6"/><rect x="452" y="84" width="5" height="6"/><rect x="590" y="70" width="4" height="7"/><rect x="742" y="90" width="5" height="6"/><rect x="866" y="94" width="5" height="6"/><rect x="1010" y="98" width="5" height="6"/><rect x="1120" y="90" width="5" height="6"/></g>
+  </svg>
+  <div class="wrap band hero">
+    <p class="kicker">Gratuit ou 20 € max · Toulouse</p>
+    <h1>Sorties <span>à Toulouse</span></h1>
+    <p>Scène, musique, sciences et idées, société et politique. Chaque ligne renvoie à la fiche précise de l'événement ; une heure ou un prix non publiés restent signalés comme tels.</p>
+    <span class="stamp" id="stamp">Chargement de l'agenda…</span>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
 
 <style>
 .soon{background:var(--soft);border-bottom:1px solid var(--line)}
@@ -99,7 +125,7 @@ details.more summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:
 
 <style>
 .list{display:grid;gap:clamp(20px,3vw,30px)}
-.day{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;border-top:3px solid var(--jam);padding-top:12px}
+.day{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;border-top:2px dashed var(--steel);padding-top:14px}
 .dh .num{font-size:52px;line-height:.9;color:var(--jam)}
 .dh small{display:block;font-size:14px;color:var(--mut);margin-top:6px}
 .pill{display:inline-block;margin-top:8px;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--cream);color:var(--oncream);font-weight:600}
@@ -133,6 +159,18 @@ details.more summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:
 .pinfo{font-size:14px;color:var(--mut);width:100%}
 </style>
 <style>
+.chip,.act,.pg{transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.chip:active,.act:active,.pg:active{animation:squish .22s}
+.chip[aria-pressed=true]{box-shadow:2px 2px 0 var(--steel)}
+.ev{transition:transform .18s ease,box-shadow .18s ease;box-shadow:4px 4px 0 var(--steel-l)}
+.ev:hover{transform:translate(-2px,-3px) rotate(-.25deg);box-shadow:7px 8px 0 var(--steel-l)}
+.sc{transition:transform .18s ease,box-shadow .18s ease}.sc:hover{transform:translateY(-3px) rotate(.4deg);box-shadow:4px 5px 0 var(--steel-l)}
+.pg:hover:not(:disabled){transform:translateY(-2px)}
+.act.fav.pop svg{animation:pop .45s ease}
+.pop{animation:menuIn .16s ease-out}
+.dh .num{font-style:italic;color:var(--vio)}
+.tm{color:var(--steel)}
+.tag.th{background:var(--tint)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .act{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;list-style:none}
 .act::-webkit-details-marker{display:none}.act:hover{border-color:var(--vio)}
@@ -349,7 +387,7 @@ $('shareFav').addEventListener('click',()=>{const ids=[...favs].filter(id=>ID[id
 $('list').addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;const art=b.closest('article');if(!art)return;const k=art.dataset.k,o=occOf(k);if(!o)return;
   const a=b.dataset.act;
-  if(a==='fav'){const id=o.e.id;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();toast(favs.has(id)?'Ajouté aux favoris':'Retiré des favoris');render();return}
+  if(a==='fav'){const id=o.e.id;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();toast(favs.has(id)?'Ajouté aux favoris':'Retiré des favoris');render();if(favs.has(id))document.querySelector(`[data-k="${CSS.escape(k)}"] .fav`)?.classList.add('pop');return}
   b.closest('details')?.removeAttribute('open');
   if(a==='copy')copy(linkOf(k),'Lien copié');
   else if(a==='native')shareOrCopy({title:o.e.t,text:shareText(o),url:linkOf(k)},'Lien copié');
@@ -358,6 +396,7 @@ $('list').addEventListener('click',async ev=>{
 document.addEventListener('toggle',ev=>{const t=ev.target;if(t.matches&&t.matches('details.menu')&&t.open)document.querySelectorAll('details.menu[open]').forEach(x=>{if(x!==t)x.removeAttribute('open')})},true);
 document.addEventListener('click',ev=>{if(!ev.target.closest('details.menu'))document.querySelectorAll('details.menu[open]').forEach(x=>x.removeAttribute('open'))});
 addEventListener('hashchange',()=>{readHash();page=1;render()});
+{const sky=$('sky');let s='';for(let i=0;i<80;i++){const z=(Math.random()*2+1).toFixed(1);s+=`<span class="st" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*72).toFixed(2)}%;width:${z}px;height:${z}px;--d:${(2+Math.random()*4).toFixed(1)}s;--l:${(-Math.random()*5).toFixed(1)}s"></span>`}sky.insertAdjacentHTML('beforeend',s)}
 
 Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.json()),fetch('meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])
 .then(([ev,meta])=>{
