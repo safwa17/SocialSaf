@@ -93,7 +93,7 @@ details.more summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:
   <div class="frow"><span class="flab">Période</span>
     <label class="opt">du <input type="date" id="fFrom"></label><label class="opt">au <input type="date" id="fTo"></label></div>
   </details>
-  <div class="frow" style="margin-top:6px"><input type="search" id="fQ" placeholder="Lieu, titre, mot-clé…" aria-label="Rechercher">
+  <div class="frow" style="margin-top:6px"><button type="button" class="chip" id="fFav" aria-pressed="false">Mes favoris</button><button type="button" class="lnk" id="shareFav">Partager mes favoris</button><input type="search" id="fQ" placeholder="Lieu, titre, mot-clé…" aria-label="Rechercher">
     <button class="lnk" id="reset" type="button">Tout réinitialiser</button></div>
 </div></section>
 
@@ -132,11 +132,31 @@ details.more summary{cursor:pointer;color:var(--vio);font-weight:600;min-height:
 [hidden]{display:none!important}
 .pinfo{font-size:14px;color:var(--mut);width:100%}
 </style>
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.act{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;list-style:none}
+.act::-webkit-details-marker{display:none}.act:hover{border-color:var(--vio)}
+.act svg{width:16px;height:16px;flex:none}
+.act.fav[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--oncream)}
+.act.fav[aria-pressed=true] svg{fill:currentColor}
+.menu{position:relative}.menu[open]>summary{border-color:var(--vio)}
+.pop{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,8,16,.18);padding:6px;display:grid}
+.pop a,.pop button{font:inherit;font-size:15px;text-align:left;background:none;border:0;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.pop a:hover,.pop button:hover{background:var(--soft)}
+@media(max-width:600px){.pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px}}
+.ev.hl{outline:3px solid var(--vio);outline-offset:3px}
+.sel{background:var(--cream);color:var(--oncream);border-radius:12px;padding:14px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.sel b{font-size:17px}.sel .act{border-color:var(--oncream);background:transparent;color:var(--oncream)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+</style>
 <main class="band" id="top"><div class="wrap">
+  <div id="selBanner" class="sel" hidden></div>
   <div id="cont"></div>
   <div class="list" id="list" aria-live="polite"><p>Chargement…</p></div>
   <nav class="pager" id="pager" aria-label="Pages" hidden></nav>
 </div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <style>
 .notes{border-top:1px solid var(--line);font-size:15px;background:var(--soft)}
@@ -173,7 +193,16 @@ const priceTxt=e=>!e.p?(e.pn||'Prix non communiqué'):e.p[1]===0?'Gratuit':e.p[0
 const hm=t=>t?t.replace(':','h').replace(/h00$/,'h'):'';
 const isNew=e=>e.added&&e.added>=add(TODAY,-NEWD);
 
-const DEF={when:'all',th:[],bud:'20',unk:true,resa:'all',fmt:'all',full:false,nw:false,from:'',to:'',q:''};
+const DEF={when:'all',th:[],bud:'20',unk:true,resa:'all',fmt:'all',full:false,nw:false,fav:false,from:'',to:'',q:''};
+let favs=new Set(),sel=null,focusKey=null,ID={};
+try{favs=new Set(JSON.parse(localStorage.getItem('tlse-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('tlse-favs',JSON.stringify([...favs]))}catch(e){}};
+function readHash(){
+  const h=decodeURIComponent(location.hash.slice(1));sel=null;focusKey=null;
+  if(h.startsWith('selection='))sel=h.slice(10).split(',').filter(Boolean);
+  else if(h.startsWith('sortie='))focusKey=h.slice(7);
+}
+readHash();
 let st={...DEF},page=1,E=[],occ=[];
 try{const s=JSON.parse(localStorage.getItem('tlse-sorties-v1')||'null');if(s)st={...DEF,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('tlse-sorties-v1',JSON.stringify(st))}catch(e){}};
@@ -205,6 +234,9 @@ function base(e){
 function keep(o){
   const wd=pd(o.d).getDay();
   if(o.d<TODAY)return false;
+  if(sel)return sel.includes(o.e.id)&&o.e.r!=='annule';
+  if(focusKey&&focusKey===o.e.id+'@'+o.d)return true;
+  if(st.fav&&!favs.has(o.e.id))return false;
   if(st.from&&o.d<st.from)return false;if(st.to&&o.d>st.to)return false;
   if(st.when==='7'&&o.d>add(TODAY,6))return false;
   if(st.when==='wk'&&(wd===0||wd===6||(o.a&&o.a<'17:00')))return false;
@@ -215,21 +247,64 @@ function keep(o){
 function card(o){
   const e=o.e,oth=[...new Set(e.s.filter(s=>s[0]!==o.d&&s[0]>=TODAY).map(s=>fd(s[0],{day:'numeric',month:'short'})))];
   const same=e.s.filter(s=>s[0]===o.d&&s[1]!==o.a).map(s=>hm(s[1]));
-  return `<article class="ev"><div class="tm">${o.a?hm(o.a):'—'}${o.b?`<small>→ ${hm(o.b)}</small>`:''}${e.tc?'<small>à confirmer</small>':''}</div><div>
+  return `<article class="ev" id="${esc(domId(e.id+'@'+o.d))}" data-k="${esc(e.id+'@'+o.d)}"><div class="tm">${o.a?hm(o.a):'—'}${o.b?`<small>→ ${hm(o.b)}</small>`:''}${e.tc?'<small>à confirmer</small>':''}</div><div>
   <h3><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>
   <p class="where">${esc(e.v)}</p><p class="desc">${esc(e.d)}</p>
   <div class="tags">${isNew(e)?'<span class="tag new">Nouveau</span>':''}${e.mode==='online'?'<span class="tag new">En ligne</span>':e.mode==='hybride'?'<span class="tag new">Sur place ou en visio</span>':''}${e.th.map(t=>`<span class="tag th">${esc(TH[t]||t)}</span>`).join('')}
   <span class="tag ${e.p?'price':'warn'}">${esc(priceTxt(e))}</span>
   <span class="tag ${e.r==='complet'?'warn':''}">${esc(RS[e.r]||e.r)}</span>${e.tc?'<span class="tag warn">Horaire à confirmer</span>':''}</div>
   ${same.length?`<p class="also">Autres séances ce jour : ${esc(same.join(', '))}</p>`:''}${oth.length?`<p class="also">Aussi le ${esc(oth.join(', '))}</p>`:''}
-  <p class="src">Fiche : <a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.src)} ↗</a> · vérifiée le ${esc(fd(e.chk||TODAY,{day:'numeric',month:'short'}))}</p></div></article>`;
+  <p class="src">Fiche : <a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.src)} ↗</a> · vérifiée le ${esc(fd(e.chk||TODAY,{day:'numeric',month:'short'}))}</p>
+  ${actions(o)}</div></article>`;
 }
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+const domId=k=>'o-'+k.replace(/[^a-zA-Z0-9_-]/g,'_');
+const baseUrl=()=>location.origin+location.pathname;
+const linkOf=k=>baseUrl()+'#sortie='+encodeURIComponent(k);
+function occOf(k){const i=k.lastIndexOf('@');const e=ID[k.slice(0,i)],d=k.slice(i+1);if(!e)return null;const s=e.s.find(x=>x[0]===d)||e.s[0];return{e,d:s[0],a:s[1],b:s[2]}}
+function shareText(o){return `${o.e.t} — ${fd(o.d,{weekday:'long',day:'numeric',month:'long'})}${o.a?' à '+hm(o.a):''}, ${o.e.v.split(',')[0]} · ${priceTxt(o.e)}`}
+// Heure de Paris -> instant UTC
+function utcOf(d,t){const[y,m,dd]=d.split('-').map(Number),[hh,mi]=t.split(':').map(Number);let g=Date.UTC(y,m-1,dd,hh,mi);
+  for(let k=0;k<2;k++){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Paris',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(g)).forEach(x=>p[x.type]=x.value);
+    const wall=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);g+=Date.UTC(y,m-1,dd,hh,mi)-wall}
+  return new Date(g)}
+const z=dte=>dte.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+function calInfo(o){
+  const e=o.e,notes=[e.d,'Prix : '+priceTxt(e),'Réservation : '+(RS[e.r]||e.r)];
+  let start,end,allDay=!o.a;
+  if(!allDay){start=utcOf(o.d,o.a);end=o.b?utcOf(o.d,o.b):new Date(start.getTime()+3600e3);if(!o.b)notes.push('Heure de fin non communiquée : durée indicative d’une heure.');if(e.tc)notes.push('Horaire à confirmer sur la fiche.')}
+  else notes.push('Horaire non communiqué.');
+  notes.push('Fiche : '+e.u);
+  return{title:e.t,loc:e.v,notes:notes.join('\n'),start,end,allDay,d:o.d}
+}
+function gcal(c){const dates=c.allDay?c.d.replace(/-/g,'')+'/'+add(c.d,1).replace(/-/g,''):z(c.start)+'/'+z(c.end);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.title)+'&dates='+dates+'&details='+encodeURIComponent(c.notes)+'&location='+encodeURIComponent(c.loc)}
+function ocal(c){const q=c.allDay?'&allday=true&startdt='+c.d+'&enddt='+add(c.d,1):'&startdt='+c.start.toISOString()+'&enddt='+c.end.toISOString();
+  return 'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+encodeURIComponent(c.title)+q+'&body='+encodeURIComponent(c.notes)+'&location='+encodeURIComponent(c.loc)}
+function ics(c,k){const x=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sorties a Toulouse//FR','BEGIN:VEVENT','UID:'+k.replace(/[^a-zA-Z0-9@-]/g,'')+'@sorties-toulouse','DTSTAMP:'+z(new Date()),
+    ...(c.allDay?['DTSTART;VALUE=DATE:'+c.d.replace(/-/g,''),'DTEND;VALUE=DATE:'+add(c.d,1).replace(/-/g,'')]:['DTSTART:'+z(c.start),'DTEND:'+z(c.end)]),
+    'SUMMARY:'+x(c.title),'LOCATION:'+x(c.loc),'DESCRIPTION:'+x(c.notes),'END:VEVENT','END:VCALENDAR'];
+  return L.join('\r\n')}
+function actions(o){const e=o.e,k=e.id+'@'+o.d,c=calInfo(o),txt=shareText(o),url=linkOf(k),on=favs.has(e.id);
+  return `<div class="acts"><button type="button" class="act fav" data-act="fav" aria-pressed="${on}">${STAR}${on?'Favori':'Ajouter aux favoris'}</button>
+  <details class="menu"><summary class="act">Partager</summary><div class="pop">${navigator.share?'<button type="button" data-act="native">Partager…</button>':''}<button type="button" data-act="copy">Copier le lien</button><a href="https://wa.me/?text=${encodeURIComponent(txt+'\n'+url)}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=${encodeURIComponent(e.t)}&body=${encodeURIComponent(txt+'\n'+url)}">E-mail</a></div></details>
+  <details class="menu"><summary class="act">Ajouter à l’agenda</summary><div class="pop"><a href="${esc(gcal(c))}" target="_blank" rel="noopener">Google Agenda</a><a href="${esc(ocal(c))}" target="_blank" rel="noopener">Outlook</a><button type="button" data-act="ics">Apple Calendrier / autre (.ics)</button></div></details></div>`}
+let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(err){const i=document.createElement('textarea');i.value=text;document.body.appendChild(i);i.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}i.remove();toast(ok?msg:'Copie impossible : '+text)}}
+async function shareOrCopy(data,msg){if(navigator.share){try{await navigator.share(data);return}catch(err){if(err&&err.name==='AbortError')return}}copy(data.url,msg)}
 function render(){
   for(const[id,k]of[['fWhen','when'],['fTheme','th'],['fBudget','bud'],['fResa','resa'],['fFmt','fmt']])
     $(id).querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(Array.isArray(st[k])?st[k].includes(b.dataset.v):st[k]===b.dataset.v)));
   $('fUnknown').checked=st.unk;$('fFull').checked=st.full;$('fNew').checked=st.nw;$('fFrom').value=st.from;$('fTo').value=st.to;
   if($('fQ').value!==st.q)$('fQ').value=st.q;
-  save();
+  $('fFav').setAttribute('aria-pressed',String(st.fav));$('fFav').textContent='Mes favoris ('+[...favs].filter(id=>ID[id]).length+')';
+  const sb=$('selBanner');
+  if(sel){const n=sel.filter(id=>ID[id]).length;sb.hidden=false;sb.innerHTML=`<b>Sélection partagée : ${n} sortie${n>1?'s':''}</b><button type="button" class="act" id="selAdd">Ajouter à mes favoris</button><button type="button" class="act" id="selAll">Voir tout l’agenda</button>`;
+    $('selAdd').onclick=()=>{sel.forEach(id=>ID[id]&&favs.add(id));saveFavs();toast('Ajouté à vos favoris');render()};
+    $('selAll').onclick=()=>{history.replaceState(null,'',baseUrl());sel=null;page=1;render()}}
+  else sb.hidden=true;
+  if(!sel&&!focusKey)save();
   // 48 h, filtres de thème/budget appliqués
   const lim=add(TODAY,1),seenS=new Set();
   const soon=occ.filter(o=>o.d>=TODAY&&o.d<=lim&&base(o.e)&&!seenS.has(o.i)&&seenS.add(o.i)).slice(0,6);
@@ -245,6 +320,7 @@ function render(){
   const pages=[];let cur=[],n=0;
   for(const d of days){cur.push(d);n+=gr[d].length;if(n>=PER){pages.push(cur);cur=[];n=0}}
   if(cur.length)pages.push(cur);
+  if(focusKey){const d=focusKey.slice(focusKey.lastIndexOf('@')+1),i=pages.findIndex(p=>p.includes(d));if(i>=0)page=i+1}
   if(page>pages.length)page=Math.max(1,pages.length);
   const show=pages[page-1]||[];
   const expos=E.filter(e=>e.kind==='expo'&&e.to>=TODAY&&base(e)&&st.resa!=='none'&&(!st.to||e.from<=st.to)&&(!st.from||e.to>=st.from));
@@ -253,6 +329,7 @@ function render(){
     return `<section class="day"><div class="dh"><span class="num">${pd(d).getDate()}</span><small>${esc(fd(d,{weekday:'long'})+' · '+fd(d,{month:'long',year:'numeric'}))}</small>${d===TODAY?'<span class="pill">Aujourd’hui</span>':v?'<span class="pill">Vacances</span>':''}</div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join('')
    :`<div class="empty"><p>Aucune sortie ne correspond à ces filtres.</p><button class="chip" type="button" id="reset2">Réinitialiser les filtres</button></div>`;
   const r2=$('reset2');if(r2)r2.onclick=()=>{st={...DEF};page=1;render()};
+  if(focusKey){const el=document.getElementById(domId(focusKey));if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),60)}focusKey=null}
   const pg=$('pager');pg.hidden=!pages.length;
   if(pages.length){
     const rng=p=>fd(p[0],{day:'numeric',month:'short'})+(p.length>1?' – '+fd(p[p.length-1],{day:'numeric',month:'short'}):'');
@@ -265,10 +342,26 @@ const on=(id,ev,f)=>$(id).addEventListener(ev,e=>{f(e.target);page=1;render()});
 on('fUnknown','change',t=>st.unk=t.checked);on('fFull','change',t=>st.full=t.checked);on('fNew','change',t=>st.nw=t.checked);
 on('fFrom','change',t=>st.from=t.value);on('fTo','change',t=>st.to=t.value);on('fQ','input',t=>st.q=t.value);
 $('reset').addEventListener('click',()=>{st={...DEF};page=1;render()});
+$('fFav').addEventListener('click',()=>{st.fav=!st.fav;page=1;render()});
+$('shareFav').addEventListener('click',()=>{const ids=[...favs].filter(id=>ID[id]&&(ID[id].s||[]).some(s=>s[0]>=TODAY));
+  if(!ids.length){toast('Ajoutez d’abord des sorties à vos favoris');return}
+  shareOrCopy({title:'Ma sélection de sorties à Toulouse',text:'Ma sélection de sorties à Toulouse',url:baseUrl()+'#selection='+ids.join(',')},'Lien de votre sélection copié')});
+$('list').addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const art=b.closest('article');if(!art)return;const k=art.dataset.k,o=occOf(k);if(!o)return;
+  const a=b.dataset.act;
+  if(a==='fav'){const id=o.e.id;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();toast(favs.has(id)?'Ajouté aux favoris':'Retiré des favoris');render();return}
+  b.closest('details')?.removeAttribute('open');
+  if(a==='copy')copy(linkOf(k),'Lien copié');
+  else if(a==='native')shareOrCopy({title:o.e.t,text:shareText(o),url:linkOf(k)},'Lien copié');
+  else if(a==='ics'){const blob=new Blob([ics(calInfo(o),k)],{type:'text/calendar'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=(o.e.id||'sortie').slice(0,40)+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+});
+document.addEventListener('toggle',ev=>{const t=ev.target;if(t.matches&&t.matches('details.menu')&&t.open)document.querySelectorAll('details.menu[open]').forEach(x=>{if(x!==t)x.removeAttribute('open')})},true);
+document.addEventListener('click',ev=>{if(!ev.target.closest('details.menu'))document.querySelectorAll('details.menu[open]').forEach(x=>x.removeAttribute('open'))});
+addEventListener('hashchange',()=>{readHash();page=1;render()});
 
 Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.json()),fetch('meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])
 .then(([ev,meta])=>{
-  E=Array.isArray(ev)?ev:[];
+  E=Array.isArray(ev)?ev:[];ID={};E.forEach(e=>ID[e.id]=e);
   occ=[];E.forEach((e,i)=>(e.s||[]).forEach(([d,a,b])=>occ.push({e,i,d,a,b})));
   occ.sort((x,y)=>(x.d+(x.a||'')).localeCompare(y.d+(y.a||'')));
   const u=meta.updated?new Date(meta.updated):null;
