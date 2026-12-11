@@ -53,7 +53,7 @@ SOURCES = [
         th=["idees"],
         pn="Adhésion UPGT 25 €/an (gratuite étudiants, sans emploi, handicap), pas de tarif à l’unité",
         r="adhesion",
-        exclude=r"s[ée]niors?|carte s[ée]nior",
+        exclude=r"s[ée]niors?|carte s[ée]nior|s[ée]n[ée]chal",
         desc="Une heure d’exposé suivie d’une heure d’échanges avec le public (Université populaire du Grand Toulouse).",
     ),
     dict(
@@ -242,7 +242,7 @@ def collect(src, today):
                 links.append(m.group(0))
     print(f"[{src['name']}] {len(links)} fiches repérées")
     out, limit = [], (today + dt.timedelta(days=HORIZON_DAYS)).isoformat()
-    for url in links[:80]:
+    for url in links[:110]:
         page = get(url)
         time.sleep(0.6)
         if not page:
@@ -256,7 +256,7 @@ def collect(src, today):
         d2, b = parse_dt(ev.get("endDate"))
         if not title or not d or d < today.isoformat() or d > limit:
             continue
-        if src.get("exclude") and re.search(src["exclude"], title, re.I):
+        if src.get("exclude") and (re.search(src["exclude"], title, re.I) or re.search(r"carte s[ée]nior|r[ée]serv[ée]e? aux s[ée]niors", page, re.I)):
             continue
         where = place_of(ev)
         online = "Online" in str(ev.get("eventAttendanceMode")) or where == "En ligne"
@@ -268,6 +268,9 @@ def collect(src, today):
         else:
             r = src["r"]
         p = price_of(ev)
+        tc = 0
+        if a and b and d2 == d and a == b:  # début = fin : horaire douteux
+            b, tc = None, 1
         e = dict(
             id="auto-" + slug(url.rstrip("/").rsplit("/", 1)[-1]),
             origin="auto",
@@ -284,6 +287,8 @@ def collect(src, today):
         )
         if p is None:
             e["pn"] = src["pn"]
+        if tc:
+            e["tc"] = 1
         if online:
             e["mode"], e["v"] = "online", "En ligne"
         elif mixed:
@@ -298,6 +303,20 @@ def main(dry=False):
     events = json.loads(EVENTS.read_text("utf-8"))
     before = {e["id"] for e in events}
     keep_urls = {e.get("u") for e in events if e.get("origin") != "auto"}
+    manual = [e for e in events if e.get("origin") != "auto"]
+
+    def words(t):
+        t = unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+        return {w for w in re.findall(r"[a-z]{4,}", t) if w not in ("upgt", "cycle", "conference", "cafe", "philo", "toulouse")}
+
+    def dup_of_manual(e):
+        d0, w0 = e["s"][0][0], words(e["t"])
+        for m in manual:
+            if any(s[0] == d0 for s in m.get("s", [])):
+                w1 = words(m["t"])
+                if w0 and w1 and len(w0 & w1) / min(len(w0), len(w1)) >= 0.5:
+                    return True
+        return False
     by_id = {e["id"]: e for e in events}
     added = updated = 0
     for src in SOURCES:
@@ -307,7 +326,8 @@ def main(dry=False):
             print(f"[{src['name']}] erreur : {ex}")
             continue
         for e in found:
-            if e["u"] in keep_urls:  # déjà saisi à la main ou par Claude
+            if e["u"] in keep_urls or dup_of_manual(e):  # déjà saisi à la main ou par Claude
+                by_id.pop(e["id"], None)
                 continue
             old = by_id.get(e["id"])
             if old:
