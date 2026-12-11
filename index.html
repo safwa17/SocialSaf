@@ -601,10 +601,10 @@ addEventListener('hashchange',()=>{readHash();page=0;render()});
   paint()}
 
 /* ===== newsletter (Buttondown) : renseigner le nom d’utilisateur Buttondown ici ===== */
-const BUTTONDOWN_USER='';
+const BUTTONDOWN_USER='LaCurieuse';
 {const f=$('nlForm');if(BUTTONDOWN_USER)f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BUTTONDOWN_USER);
-  f.addEventListener('submit',ev=>{if(!BUTTONDOWN_USER){ev.preventDefault();toast('La newsletter arrive très bientôt !');return}
-    setTimeout(()=>{toast('Presque fini : confirme ton inscription dans ta boîte mail 💌');f.reset()},300)})}
+  f.addEventListener('submit',ev=>{if(!BUTTONDOWN_USER){ev.preventDefault();f.reset();toast('La newsletter arrive très bientôt !');return}
+    setTimeout(()=>{f.reset();$('nlEmail').blur();toast('Presque fini : confirme ton inscription dans ta boîte mail 💌')},50)})}
 
 Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.json()),fetch('meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])
 .then(([ev,meta])=>{
