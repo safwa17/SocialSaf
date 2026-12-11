@@ -44,7 +44,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 <body>
 
 <style>
-.head{border-bottom:1.5px dashed var(--line);padding-bottom:clamp(16px,2.5vw,28px)}
+.head{padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(22px,3vw,36px)}
 .htop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .kicker{display:inline-block;font-size:13px;font-weight:600;color:var(--ontint);background:var(--tint);padding:3px 11px;border-radius:999px;margin-right:10px;vertical-align:1px}
 .mode{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -59,6 +59,17 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 .meta b{color:var(--moss)}
 @media(max-width:600px){.line{font-size:15px}.meta .k{display:none}}
 </style>
+<style>
+.top{background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden;height:34px;display:flex;align-items:center}
+.top .trk{display:flex;align-items:center;width:max-content;flex:none;animation:drift 90s linear infinite}
+.top .trk>*{flex:none}
+.top span{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut);white-space:nowrap}
+.top i{display:inline-block;width:8px;height:8px;margin:0 16px;background:#D9A53A;opacity:.8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.top i:nth-of-type(3n+2){background:#D9709E}.top i:nth-of-type(3n){background:#8A9A3B}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.top .trk{animation:none}}
+</style>
+<div class="top" aria-hidden="true"><div class="trk"><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i></div></div>
 <header class="band head"><div class="wrap">
   <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#A3245E"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><button type="button" class="mode" id="modeBtn"></button></div>
   <p class="hook">Ta pote qui connaît tous les bons plans culture.</p>
