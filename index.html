@@ -42,6 +42,17 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 .notes h2{font-family:"Young Serif",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-variation-settings:normal!important}
 .notes .wrap ul{list-style:none!important;padding-left:0!important;margin-top:22px!important}
 .notes .wrap li{margin-bottom:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nwl{padding-block:8px 28px}
+.nlbox{background:var(--card);border:1px solid var(--line);border-top:5px solid #1FC2AE;border-radius:16px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.nltx{flex:1 1 320px}
+.nwl h2{font-family:"Young Serif",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-variation-settings:normal!important;font-size:22px;line-height:1.2;margin:0 0 6px;color:var(--acc)}
+.nwl p{margin:0;color:var(--mut);font-size:15px}
+.nlf{display:flex;gap:8px;flex:1 1 320px;max-width:480px}
+.nlf input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.nlf input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.nlb{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important;font-weight:700;min-height:44px}
+@media(max-width:600px){.nlbox{padding:18px 16px}.nwl h2{font-size:19px}.nwl p{font-size:14px}}
 </style>
 <script>try{if(localStorage.getItem("tlse-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
@@ -53,6 +64,11 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 .kicker{display:inline-block;font-size:13px;font-weight:600;color:var(--ontint);background:var(--tint);padding:3px 11px;border-radius:999px;margin-right:10px;vertical-align:1px}
 .mode{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .mode svg{width:18px;height:18px}
+.hbtns{display:flex;gap:8px;flex:none}
+#musicBtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+#musicBtn[aria-pressed=true] svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#musicBtn svg{animation:none!important}}
 .brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px)}
 .brand svg{width:clamp(56px,7.5vw,92px);height:auto;flex:none;border-radius:22%;box-shadow:3px 3px 0 var(--shade);transform:rotate(-4deg)}
 .head h1{font-size:clamp(42px,7vw,80px);line-height:.95;margin:0;color:#CC2A63;letter-spacing:-.01em}
@@ -75,7 +91,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 </style>
 <div class="top" aria-hidden="true"><div class="trk"><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i></div></div>
 <header class="band head"><div class="wrap">
-  <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#CC2A63"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><button type="button" class="mode" id="modeBtn"></button></div>
+  <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#CC2A63"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><div class="hbtns"><button type="button" class="mode" id="musicBtn" aria-pressed="false"></button><button type="button" class="mode" id="modeBtn"></button></div></div>
   <p class="hook">Ta pote qui connaît tous les bons plans culture.</p>
   <p class="line">Théâtre, concerts, conf’ et débats à Toulouse, de quoi remplir tes soirées sans vider ton porte-monnaie.</p>
   <p class="meta"><span id="stamp">Chargement de l'agenda…</span><span class="k" id="kpis"></span></p>
@@ -248,6 +264,13 @@ details[open] ~ .star{top:9px;transform:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.on{opacity:1}
 </style>
+<section class="nwl band" aria-labelledby="nlT"><div class="wrap"><div class="nlbox">
+  <div class="nltx"><h2 id="nlT">La sélection de la semaine, dans ta boîte mail</h2>
+  <p>Chaque lundi, les sorties des 7 jours à venir. Un mail par semaine, pas plus, et tu te désabonnes en un clic.</p></div>
+  <form class="nlf" id="nlForm" method="post" target="_blank"><label class="sr" for="nlEmail">Ton adresse mail</label>
+  <input type="email" name="email" id="nlEmail" placeholder="ton@email.fr" required autocomplete="email"><input type="hidden" name="embed" value="1">
+  <button type="submit" class="chip nlb">Je m’abonne</button></form>
+</div></div></section>
 <section class="notes band"><div class="wrap"><details>
   <summary><h2>Le petit mode d’emploi</h2></summary>
    <ul>
@@ -303,6 +326,7 @@ details[open] ~ .star{top:9px;transform:none}
   .line{display:block;font-size:14px;line-height:1.5}
   .meta{display:none}
   .mode{width:36px;height:36px}
+  .hbtns{flex-direction:column}
   .bar{position:static;padding-block:12px;background:var(--bg)}
   #fQ{min-height:44px;font-size:16px}
   .quick .chip{min-height:38px;padding:6px 14px;font-size:14px}
@@ -546,6 +570,41 @@ addEventListener('hashchange',()=>{readHash();page=0;render()});
   SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const r=document.documentElement,paint=()=>{const d=r.dataset.mode==='dark',l=d?'Passer en mode clair':'Passer en mode sombre';$('modeBtn').innerHTML=d?SUN:MOON;$('modeBtn').setAttribute('aria-label',l);$('modeBtn').title=l};
   $('modeBtn').addEventListener('click',()=>{if(r.dataset.mode==='dark')delete r.dataset.mode;else r.dataset.mode='dark';try{localStorage.setItem('tlse-mode',r.dataset.mode||'light')}catch(e){}paint()});paint()}
+
+/* ===== musique d'ambiance : petite bossa générée dans le navigateur, coupée par défaut ===== */
+{const NOTE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>',
+  NOTE_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const b=$('musicBtn');let ctx=null,out=null,nb=null,on=false,timer=null,step=0;
+  const mf=m=>440*Math.pow(2,(m-69)/12);
+  const CH=[[62,65,69,72],[60,64,67,71],[59,62,65,69],[57,60,64,67]];
+  const COMP=[1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0];
+  function setup(){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;
+    const comp=ctx.createDynamicsCompressor(),rv=ctx.createConvolver(),L=ctx.sampleRate*1.6,ir=ctx.createBuffer(2,L,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}
+    rv.buffer=ir;const w=ctx.createGain();w.gain.value=.18;out.connect(comp);comp.connect(ctx.destination);out.connect(rv);rv.connect(w);w.connect(ctx.destination);
+    const N=ctx.sampleRate,nbuf=ctx.createBuffer(1,N,N),d=nbuf.getChannelData(0);for(let i=0;i<N;i++)d[i]=Math.random()*2-1;nb=nbuf}
+  function tone(m,t,v,d,type,cut){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.type=type;o.frequency.value=mf(m);
+    o.connect(f);f.connect(g);g.connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+  function hit(t,v,d,type,cut){const s=ctx.createBufferSource();s.buffer=nb;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=cut;const g=ctx.createGain();
+    s.connect(f);f.connect(g);g.connect(out);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.start(t);s.stop(t+d+.02)}
+  function tick(){const t=ctx.currentTime+.04,ch=CH[Math.floor(step/16)%4],s=step%16;
+    if(COMP[s])ch.forEach((m,i)=>tone(m,t+i*.008,.045,.45,'triangle',2200));
+    if(s===0)tone(ch[0]-24,t,.2,.5,'sine',500);if(s===6)tone(ch[2]-24,t,.16,.4,'sine',500);if(s===8)tone(ch[0]-24,t,.18,.4,'sine',500);
+    if(!COMP[s]&&s%2===0)hit(t,.03,.03,'highpass',7000);if(s===3||s===10)hit(t,.05,.05,'bandpass',2500);
+    step++}
+  function paint(){b.innerHTML=on?NOTE_ON:NOTE_OFF;b.setAttribute('aria-pressed',String(on));const l=on?'Couper la musique':'Mettre une petite musique';b.setAttribute('aria-label',l);b.title=l}
+  b.addEventListener('click',()=>{if(!ctx)setup();on=!on;const t=ctx.currentTime;
+    if(on){ctx.resume();out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.8,t+.8);if(!timer){step=0;tick();timer=setInterval(tick,170)}}
+    else{out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.5);setTimeout(()=>{if(!on){clearInterval(timer);timer=null}},600)}
+    paint()});
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+  paint()}
+
+/* ===== newsletter (Buttondown) : renseigner le nom d’utilisateur Buttondown ici ===== */
+const BUTTONDOWN_USER='';
+{const f=$('nlForm');if(BUTTONDOWN_USER)f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BUTTONDOWN_USER);
+  f.addEventListener('submit',ev=>{if(!BUTTONDOWN_USER){ev.preventDefault();toast('La newsletter arrive très bientôt !');return}
+    setTimeout(()=>{toast('Presque fini : confirme ton inscription dans ta boîte mail 💌');f.reset()},300)})}
 
 Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.json()),fetch('meta.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))])
 .then(([ev,meta])=>{

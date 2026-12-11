@@ -1,0 +1,21 @@
+name: Brouillon de la newsletter
+
+# Chaque dimanche vers 17h (heure de Paris), prépare le brouillon de la semaine
+# dans Buttondown. Rien n'est envoyé aux abonnés : il faut relire et cliquer sur « Envoyer ».
+on:
+  schedule:
+    - cron: "23 16 * * 0"
+  workflow_dispatch:
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Créer le brouillon
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python scripts/newsletter_draft.py
