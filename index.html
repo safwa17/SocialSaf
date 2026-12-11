@@ -257,6 +257,48 @@ details[open] ~ .star{top:9px;transform:none}
 </details></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<style>
+/* ===== téléphone uniquement : version épurée ===== */
+@media(max-width:600px){
+  .band{padding-inline:14px}
+  .top{height:26px}.top span{font-size:11px}.top i{width:6px;height:6px;margin:0 12px}
+  .head{padding-top:18px;padding-bottom:14px}
+  .brand{gap:10px}.brand svg{width:44px}
+  .head h1{font-size:34px}
+  .hook{font-size:15px;margin:8px 0 0}.hook::after{display:none}
+  .line,.meta{display:none}
+  .mode{width:34px;height:34px}
+  .bar{position:static;padding-block:8px;background:var(--bg)}
+  #fQ{min-height:40px;font-size:16px}
+  #fToggle{padding:6px 12px}#fLabel{font-size:14px}
+  .quick .chip{min-height:34px;padding:4px 12px;font-size:14px}
+  .row+.row{margin-top:6px}
+  main.band{padding-top:12px}
+  .list{gap:14px}
+  .day{padding-top:8px;gap:6px}
+  .dh .num{font-size:28px}.dh small{font-size:13px}
+  .ec{font-size:13px}
+  .evs{gap:8px}
+  .evh{padding:10px 48px 10px 12px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"tm" "mn"}
+  .tt{font-size:16px;line-height:1.25}
+  .sb{font-size:13px}
+  .tm{font-size:14px}
+  .star{top:4px;right:2px;transform:none}
+  details[open] ~ .star{top:4px}
+  .mo{position:absolute;right:10px;bottom:10px;margin:0;padding:0;width:28px;height:28px;justify-content:center;border-radius:50%}
+  .mo .m1,.mo .m2{display:none!important}
+  details[open] .mo{bottom:auto;top:46px}
+  .ev{box-shadow:2px 2px 0 var(--shade)}
+  .evmore{padding:10px 12px 12px}
+  .info{font-size:14px}
+  .pager{margin-top:16px;padding-top:12px}
+  .notes{padding-block:16px}
+}
+.totop{position:fixed;right:14px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);box-shadow:0 6px 18px rgba(58,30,43,.25);display:grid;place-items:center;cursor:pointer}
+.totop svg{width:20px;height:20px}
+@media(min-width:601px){.totop{display:none!important}}
+</style>
+<button type="button" class="totop" id="toTop" aria-label="Revenir à la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <script>
 {
 const VAC=['2026-12-19','2027-01-03'];
@@ -453,6 +495,7 @@ $('list').addEventListener('click',ev=>{
 $('list').addEventListener('toggle',ev=>{const d=ev.target;if(d.classList&&d.classList.contains('evd')){const k=d.parentElement.dataset.k;d.open?openK.add(k):openK.delete(k)}
   else if(d.matches&&d.matches('details.menu')&&d.open)document.querySelectorAll('details.menu[open]').forEach(x=>{if(x!==d)x.removeAttribute('open')})},true);
 document.addEventListener('click',ev=>{if(!ev.target.closest('details.menu'))document.querySelectorAll('details.menu[open]').forEach(x=>x.removeAttribute('open'))});
+{const bt=$('toTop'),bar=document.querySelector('.bar');addEventListener('scroll',()=>{bt.hidden=bar.getBoundingClientRect().bottom>0},{passive:true});bt.addEventListener('click',()=>{bar.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fQ').focus({preventScroll:true}),400)})}
 addEventListener('hashchange',()=>{readHash();page=0;render()});
 {const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
