@@ -1,7 +1,7 @@
 {
   "name": "La Curieuse · Sorties à Toulouse",
   "short_name": "La Curieuse",
-  "description": "Sorties culturelles, scientifiques et engagées à Toulouse, gratuites ou à 20 € max, vérifiées chaque jour.",
+  "description": "Sorties culturelles, scientifiques et engagées à Toulouse, gratuites ou à 20 € max.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FBEDEF",
