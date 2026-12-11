@@ -258,6 +258,16 @@ details[open] ~ .star{top:9px;transform:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <style>
+.dh{display:flex!important;align-items:center;gap:12px}
+.tile{display:grid;grid-template-rows:auto 1fr;width:48px;border-radius:10px;overflow:hidden;background:var(--card);border:1.5px solid var(--acc);box-shadow:2px 2px 0 var(--shade);text-align:center;flex:none}
+.tm2{background:var(--acc);color:var(--onacc);font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 0;text-transform:lowercase}
+.td{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;line-height:1;padding:5px 0 6px;color:var(--ink)}
+.dt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.wd{font-weight:700;font-size:18px;color:var(--ink)}
+.rel{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--cream);color:var(--oncream)}
+.rel.vac{background:var(--tint);color:var(--ontint)}
+@media(max-width:600px){.tile{width:44px}.td{font-size:20px}.wd{font-size:16.5px}}
+.cd{font-family:"Instrument Sans",sans-serif;font-weight:700;color:var(--acc)}
 /* ===== téléphone uniquement : version épurée, aérée ===== */
 @media(max-width:600px){
   .band{padding-inline:18px}
@@ -405,7 +415,7 @@ function card(o){
   const oth=expo?[]:[...new Set(e.s.filter(s=>s[0]!==o.d&&s[0]>=TODAY).map(s=>fd(s[0],{day:'numeric',month:'short'})))];
   const same=expo?[]:e.s.filter(s=>s[0]===o.d&&s[1]!==o.a).map(s=>hm(s[1]));
   const flag=e.r==='complet'?'<span class="flag full">Complet</span>':'';const dot=isNew(e)?'<i class="nd" title="Nouveau depuis votre dernière visite" aria-label="Nouveau"></i>':'';
-  const tm=expo?'Expo · jusqu’au '+esc(fd(e.to,{day:'numeric',month:'short'})):(o.a?hm(o.a):'Horaire à voir');
+  const dl=o.d===TODAY?'Aujourd’hui':o.d===add(TODAY,1)?'Demain':fd(o.d,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,c=>c.toUpperCase());const tm=expo?'Expo · jusqu’au '+esc(fd(e.to,{day:'numeric',month:'short'})):'<span class="cd">'+esc(dl)+'</span>'+(o.a?' · '+hm(o.a):' · horaire à voir');
   return `<div class="ev" id="${esc(domId(k))}" data-k="${esc(k)}"><details class="evd"${openK.has(k)?' open':''}><summary class="evh">
   <span class="tm">${tm}</span><span class="mn"><span class="tt">${dot}${esc(e.t)}</span><span class="sb">${esc(e.mode==='online'?'En ligne':e.v.split(',')[0])} · <b class="pr">${esc(priceShort(e))}</b>${flag}</span></span><span class="mo"><span class="m1">Détails</span><span class="m2">Réduire</span>${CHEV}</span></summary>
   <div class="evmore"><p class="desc">${esc(e.d)}</p>
@@ -461,7 +471,7 @@ function render(){
   const wexp=cur?expos.filter(e=>e.from<=add(cur.w,6)&&e.to>=cur.w):expos;
   const head=wexp.length?`<section class="day"><div class="dh"><small class="ec">En ce moment</small></div><div class="evs">${wexp.map(e=>card({e,d:'expo'})).join('')}</div></section>`:'';
   $('list').innerHTML=(cur||wexp.length)?head+(cur?cur.days.map(d=>{const v=d>=VAC[0]&&d<=VAC[1];
-    return `<section class="day"><div class="dh"><span class="num">${pd(d).getDate()}</span><small>${esc(fd(d,{weekday:'long'}))}</small>${d===TODAY?'<span class="pill">Aujourd’hui</span>':v?'<span class="pill">Vacances</span>':''}</div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
+    return `<section class="day"><div class="dh"><span class="tile" aria-hidden="true"><span class="tm2">${esc(fd(d,{month:'short'}).replace('.',''))}</span><span class="td">${pd(d).getDate()}</span></span><span class="dt"><span class="wd">${esc(fd(d,{weekday:'long'}).replace(/^./,c=>c.toUpperCase())+' '+pd(d).getDate()+' '+fd(d,{month:'long'}))}</span>${d===TODAY?'<span class="rel">Aujourd’hui</span>':d===add(TODAY,1)?'<span class="rel">Demain</span>':''}${v?'<span class="rel vac">Vacances</span>':''}</span></div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
    :`<div class="empty"><p>Aucune sortie ne correspond à ces filtres.</p><button class="chip" type="button" data-clear="*">Réinitialiser les filtres</button></div>`;
   const pg=$('pager');pg.hidden=!weeks.length;
   if(weeks.length){const rng=w=>{const ds=w.days;return fd(ds[0],{day:'numeric',month:'short'})+(ds.length>1?' – '+fd(ds[ds.length-1],{day:'numeric',month:'short'}):'')};
