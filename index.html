@@ -39,6 +39,9 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 @keyframes menuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .head h1{font-family:"Young Serif",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-variation-settings:normal!important;letter-spacing:-.01em}
+.notes h2{font-family:"Young Serif",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-variation-settings:normal!important}
+.notes .wrap ul{list-style:none!important;padding-left:0!important;margin-top:22px!important}
+.notes .wrap li{margin-bottom:12px}
 </style>
 <script>try{if(localStorage.getItem("tlse-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
@@ -246,15 +249,17 @@ details[open] ~ .star{top:9px;transform:none}
 .toast.on{opacity:1}
 </style>
 <section class="notes band"><div class="wrap"><details>
-  <summary><h2>Comment lire cet agenda</h2></summary>
-  <ul>
-    <li>L'agenda est mis à jour plusieurs fois par semaine : ajouts de dernière minute, annulations, séances complètes. La date de la dernière vérification est indiquée en haut. Vérifiez toujours la fiche avant de partir.</li>
-    <li><b>Nouveau</b> : ajouté depuis votre dernière visite. <b>Prix non communiqué</b> : la fiche ne donne pas de prix, rien n'est deviné. <b>Horaire à confirmer</b> : la fiche ne précise pas l'heure de chaque séance.</li>
-    <li><b>« 9 – 25 € »</b> : seules certaines catégories (réduit, carte…) passent sous 20 € ; conditions sur la billetterie du lieu.</li>
-    <li><b>Réservation non mentionnée</b> ne veut pas dire « sans réservation ». Seul « Entrée libre » est affirmé par la source.</li>
-    <li><b>Université populaire du Grand Toulouse</b> : accès par une adhésion annuelle de 25 € (gratuite pour étudiants, personnes sans emploi ou en situation de handicap). <b>Université populaire de philosophie</b> : 5 € la conférence pour les non-adhérents.</li>
-    <li>Vacances scolaires de Noël, zone C (académie de Toulouse) : du samedi 19 décembre 2026 au lundi 4 janvier 2027.</li>
-  </ul>
+  <summary><h2>Le petit mode d’emploi</h2></summary>
+   <ul>
+     <li><b>D’où ça sort</b> : on fouille les agendas des salles, médiathèques, universités populaires et assos de Toulouse. Un robot passe tous les jours, et une relecture deux fois par semaine attrape les plans de dernière minute. L’heure du dernier passage est indiquée en haut.</li>
+     <li><b>Un réflexe</b> : jette toujours un œil à la fiche officielle avant d’y aller, une séance peut changer ou se remplir entre-temps.</li>
+     <li><b>Nouveau</b> : arrivé depuis ta dernière visite.</li>
+     <li><b>Entrée libre</b> : la source le dit noir sur blanc, tu peux y aller les mains dans les poches.</li>
+     <li><b>Réservation non mentionnée</b> : la fiche n’en parle pas. Ça ne veut pas dire « sans résa », dans le doute vérifie.</li>
+     <li><b>Prix non communiqué</b> : pas de prix sur la fiche, et on n’invente rien.</li>
+     <li><b>Horaire à voir</b> : l’heure exacte est sur la fiche.</li>
+     <li><b>« 9 – 25 € »</b> : ça passe sous 20 € seulement en tarif réduit ou avec une carte. Les conditions sont sur la billetterie.</li>
+   </ul>
 </details></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -266,7 +271,6 @@ details[open] ~ .star{top:9px;transform:none}
 .dt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .wd{font-weight:700;font-size:18px;color:var(--ink)}
 .rel{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--cream);color:var(--oncream)}
-.rel.vac{background:var(--tint);color:var(--ontint)}
 @media(max-width:600px){.tile{width:44px}.td{font-size:20px}.wd{font-size:16.5px}}
 .cd{font-family:"Instrument Sans",sans-serif;font-weight:700;color:var(--acc)}
 /* palette « blanc multicolore » : couleur vive pour le décor, teinte foncée (contraste AA) pour le texte */
@@ -330,11 +334,10 @@ details[open] ~ .star{top:9px;transform:none}
 <button type="button" class="totop" id="toTop" aria-label="Revenir à la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <script>
 {
-const VAC=['2026-12-19','2027-01-03'];
 const TH={scene:'Théâtre & scène',musique:'Musique',idees:'Sciences & idées',societe:'Société & politique'};
 const RS={libre:'Entrée libre',nm:'Réservation non mentionnée',conseillee:'Réservation conseillée',obligatoire:'Inscription obligatoire',billet:'Billetterie',complet:'Complet · désistements possibles sur place',annule:'Annulé',adhesion:'Sur adhésion, sans inscription',surplace:'Sans réservation, paiement sur place'};
 const FREE_R=['libre','nm','adhesion','surplace'];
-const WHEN=[['all','Tout'],['tonight','Ce soir'],['weekend','Ce week-end'],['7','7 prochains jours'],['wk','Soirs de semaine'],['we','Tous les week-ends'],['vac','Vacances de Noël']];
+const WHEN=[['all','Tout'],['tonight','Ce soir'],['weekend','Ce week-end'],['7','7 prochains jours'],['wk','Soirs de semaine'],['we','Tous les week-ends']];
 const BUD=[['20','Jusqu’à 20 €'],['10','Jusqu’à 10 €'],['0','Gratuit']];
 const FMT=[['all','Tout'],['place','Sur place'],['online','En ligne ou en visio']];
 const RES=[['all','Peu importe'],['none','Sans réservation à prévoir'],['need','À réserver']];
@@ -360,7 +363,7 @@ const isNew=e=>!!(prevVisit&&e.added&&e.added>prevVisit);
 
 const DEF={when:'all',th:[],bud:'20',unk:true,resa:'all',fmt:'all',full:false,nw:false,fav:false,from:'',to:'',q:''};
 let st={...DEF},page=0,E=[],occ=[],ID={},openK=new Set(),favs=new Set(),sel=null,focusKey=null;
-try{const s=JSON.parse(localStorage.getItem('tlse-sorties-v2')||'null');if(s)st={...DEF,...s}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('tlse-sorties-v2')||'null');if(s)st={...DEF,...s};if(st.when==='vac')st.when='all'}catch(e){}
 try{favs=new Set(JSON.parse(localStorage.getItem('tlse-favs')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('tlse-sorties-v2',JSON.stringify(st))}catch(e){}};
 const saveFavs=()=>{try{localStorage.setItem('tlse-favs',JSON.stringify([...favs]))}catch(e){}};
@@ -403,7 +406,6 @@ function keep(o){
   if(st.when==='7'&&o.d>add(TODAY,6))return false;
   if(st.when==='wk'&&(wd===0||wd===6||(o.a&&o.a<'17:00')))return false;
   if(st.when==='we'&&!(wd===0||wd===6))return false;
-  if(st.when==='vac'&&(o.d<VAC[0]||o.d>VAC[1]))return false;
   return base(o.e);
 }
 const domId=k=>'o-'+k.replace(/[^a-zA-Z0-9_-]/g,'_');
@@ -479,7 +481,7 @@ function render(){
   const seen=new Set(),gr={};
   occ.filter(o=>{if(!keep(o))return false;const k=o.i+'|'+o.d;if(seen.has(k))return false;seen.add(k);return true}).forEach(o=>(gr[o.d]=gr[o.d]||[]).push(o));
   const days=Object.keys(gr),ids=new Set(days.flatMap(d=>gr[d].map(o=>o.i)));
-  const expos=sel?E.filter(e=>e.kind==='expo'&&sel.includes(e.id)):E.filter(e=>e.kind==='expo'&&e.to>=TODAY&&base(e)&&st.resa!=='none'&&['all','7','vac'].includes(st.when)&&(!st.to||e.from<=st.to)&&(!st.from||e.to>=st.from));
+  const expos=sel?E.filter(e=>e.kind==='expo'&&sel.includes(e.id)):E.filter(e=>e.kind==='expo'&&e.to>=TODAY&&base(e)&&st.resa!=='none'&&['all','7'].includes(st.when)&&(!st.to||e.from<=st.to)&&(!st.from||e.to>=st.from));
   const weeks=[];for(const d of days){const w=ws(d);if(!weeks.length||weeks[weeks.length-1].w!==w)weeks.push({w,days:[]});weeks[weeks.length-1].days.push(d)}
   if(focusKey){const d=focusKey.slice(focusKey.lastIndexOf('@')+1),i=weeks.findIndex(x=>x.days.includes(d));if(i>=0)page=i}
   if(page>=weeks.length)page=Math.max(0,weeks.length-1);
@@ -490,8 +492,8 @@ function render(){
   $('active').hidden=!ac.length;$('active').innerHTML=`<span class="n">${total} sortie${total>1?'s':''}</span>`+ac.map(([k,l])=>`<button type="button" class="af" data-clear="${esc(k)}" aria-label="Retirer le filtre ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('')+(ac.length>1?'<button type="button" class="lnk" data-clear="*">Tout effacer</button>':'');
   const wexp=cur?expos.filter(e=>e.from<=add(cur.w,6)&&e.to>=cur.w):expos;
   const head=wexp.length?`<section class="day"><div class="dh"><small class="ec">En ce moment</small></div><div class="evs">${wexp.map(e=>card({e,d:'expo'})).join('')}</div></section>`:'';
-  $('list').innerHTML=(cur||wexp.length)?head+(cur?cur.days.map(d=>{const v=d>=VAC[0]&&d<=VAC[1];
-    return `<section class="day"><div class="dh"><span class="tile" aria-hidden="true"><span class="tm2">${esc(fd(d,{month:'short'}).replace('.',''))}</span><span class="td">${pd(d).getDate()}</span></span><span class="dt"><span class="wd">${esc(fd(d,{weekday:'long'}).replace(/^./,c=>c.toUpperCase())+' '+pd(d).getDate()+' '+fd(d,{month:'long'}))}</span>${d===TODAY?'<span class="rel">Aujourd’hui</span>':d===add(TODAY,1)?'<span class="rel">Demain</span>':''}${v?'<span class="rel vac">Vacances</span>':''}</span></div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
+  $('list').innerHTML=(cur||wexp.length)?head+(cur?cur.days.map(d=>{
+    return `<section class="day"><div class="dh"><span class="tile" aria-hidden="true"><span class="tm2">${esc(fd(d,{month:'short'}).replace('.',''))}</span><span class="td">${pd(d).getDate()}</span></span><span class="dt"><span class="wd">${esc(fd(d,{weekday:'long'}).replace(/^./,c=>c.toUpperCase())+' '+pd(d).getDate()+' '+fd(d,{month:'long'}))}</span>${d===TODAY?'<span class="rel">Aujourd’hui</span>':d===add(TODAY,1)?'<span class="rel">Demain</span>':''}</span></div><div class="evs">${gr[d].map(card).join('')}</div></section>`}).join(''):'')
    :`<div class="empty"><p>Aucune sortie ne correspond à ces filtres.</p><button class="chip" type="button" data-clear="*">Réinitialiser les filtres</button></div>`;
   const pg=$('pager');pg.hidden=!weeks.length;
   if(weeks.length){const rng=w=>{const ds=w.days;return fd(ds[0],{day:'numeric',month:'short'})+(ds.length>1?' – '+fd(ds[ds.length-1],{day:'numeric',month:'short'}):'')};
