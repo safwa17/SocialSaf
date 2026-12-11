@@ -327,6 +327,20 @@ details[open] ~ .star{top:9px;transform:none}
   .pager{margin-top:22px;padding-top:16px}
   main.band{padding-bottom:84px}
 }
+/* ===== test mobile : cartes plus fines ===== */
+@media(max-width:600px){
+  .ev{border-top-width:3px!important;border-radius:12px;box-shadow:none!important}
+  .evs{gap:8px!important}
+  .evh{padding:10px 46px 11px 14px!important}
+  .tm{font-size:13px!important}
+  .tt{font-size:15.5px!important;line-height:1.28!important;margin-top:1px!important}
+  details:not([open]) .tt{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sb{font-size:13px!important;margin-top:3px!important}
+  .star{top:2px!important;right:2px!important}
+  .star svg{width:18px;height:18px}
+  .mo{width:26px!important;height:26px!important;right:10px!important;bottom:9px!important}
+  .day{gap:8px!important}
+}
 .totop{position:fixed;right:14px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);box-shadow:0 6px 18px rgba(58,30,43,.25);display:grid;place-items:center;cursor:pointer}
 .totop svg{width:20px;height:20px}
 @media(min-width:601px){.totop{display:none!important}}
