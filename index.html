@@ -4,33 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Curieuse · Sorties à Toulouse</title>
-<meta name="claude:search" content="Agenda filtrable de sorties culturelles, scientifiques et engagées à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum. Recherche, raccourcis Ce soir, Ce week-end et Gratuit, filtres repliables, favoris partageables, ajout à son agenda. Page rose pâle semée de petites étoiles, titre en italique framboise, cartes compactes qui se déplient, pages par semaine.">
+<meta name="claude:search" content="Agenda filtrable de sorties culturelles, scientifiques et engagées à Toulouse et de conférences en ligne, gratuites ou à 20 euros maximum. Recherche, raccourcis Ce soir, Ce week-end et Gratuit, filtres repliables, favoris partageables, ajout à son agenda. Page blanche semée de petites étoiles colorées, cartes liserées de la couleur de leur thème, titre en italique framboise, cartes compactes qui se déplient, pages par semaine.">
 <meta property="og:title" content="La Curieuse · Sorties à Toulouse, gratuites ou à 20 € max">
 <meta property="og:description" content="Théâtre, concerts, conf’ et débats à Toulouse, gratuits ou à 20 € max. On épluche les agendas pour que tu n’aies plus d’excuse.">
 <meta property="og:image" content="https://safwa17.github.io/SocialSaf/social-preview.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="La Curieuse, ta pote qui connaît tous les bons plans culture à Toulouse : théâtre, concerts, conférences et débats gratuits ou à 20 € max, avec un lien vers la fiche de chaque événement.">
-<meta name="theme-color" content="#A3245E">
+<meta name="theme-color" content="#CC2A63">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700,100,1;1,9..144,700,100,1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,700,100,1;1,9..144,700,100,1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: chaleureux mais adulte, calme, lisible d'un coup d'œil
    IDEA: un carnet de sorties sur papier rose, semé de petites étoiles et spirales dessinées à la main
    PICTURE: la liste elle-même, en cartes compactes qui se déplient ; en-tête typographique fixe
    COLOUR+TYPE: rose pâle, framboise, vert mousse, or, crème ; Fraunces italique douce + Instrument Sans
    LAYOUT: en-tête court, barre recherche + raccourcis collante, filtres repliables, liste par semaine, notes */
-:root{color-scheme:light;--bg:#FBEDEF;--card:#FFFAF7;--ink:#3A1E2B;--mut:#6E5160;--line:#EDD2D8;--acc:#A3245E;--onacc:#FFFFFF;--moss:#5E6B22;--shade:#F1D3DA;--soft:#F7E0E5;--tint:#E8EDCF;--ontint:#4E5A16;--cream:#F6DE9A;--oncream:#4A2A0C;--gold:#B87B12;
+:root{color-scheme:light;--bg:#F7F4EF;--card:#FFFDF9;--ink:#24212B;--mut:#5D5966;--line:#E8E1D8;--acc:#CC2A63;--onacc:#FFFFFF;--moss:#167E70;--shade:#ECE6DD;--soft:#FFF0F5;--tint:#E6F6F2;--ontint:#0F5E54;--cream:#FFE8A3;--oncream:#4A2A0C;--gold:#B07800;
 --sc-b:#F9D6E5;--sc-f:#8A1E50;--mu-b:#D7ECE6;--mu-f:#1F5D52;--id-b:#E5EBC6;--id-f:#4E5A16;--so-b:#F8E3B6;--so-f:#7A4E08}
-:root[data-mode=dark]{color-scheme:dark;--bg:#2A1D22;--card:#36262C;--ink:#F8ECE8;--mut:#DCC6CF;--line:#4E3840;--acc:#F4A3C4;--onacc:#2A1D22;--moss:#C8D48A;--shade:#46323A;--soft:#33242A;--tint:#3E4630;--ontint:#E2EBB4;--gold:#F0C35A;
---sc-b:#5A2A44;--sc-f:#FFD3E6;--mu-b:#1F4A42;--mu-f:#CDEDE5;--id-b:#3E4628;--id-f:#E2EBB4;--so-b:#56401E;--so-f:#FBE3B0}
+:root[data-mode=dark]{color-scheme:dark;--bg:#241C26;--card:#30263A;--ink:#F4EDF1;--mut:#C9BCC8;--line:#4A3D50;--acc:#F59BBD;--onacc:#241C26;--moss:#6FD8C6;--shade:#3A2E42;--soft:#3A2A3A;--tint:#263A36;--ontint:#A6E8DC;--gold:#F0C35A;
+--sc-b:#4A2236;--sc-f:#FFD3E6;--mu-b:#173F3A;--mu-f:#CDEDE5;--id-b:#33401F;--id-f:#E2EBB4;--so-b:#4A3418;--so-f:#FBE3B0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg opacity='.22'%3E%3Cpath d='M30 22l2.5 7.5L40 32l-7.5 2.5L30 42l-2.5-7.5L20 32l7.5-2.5z' fill='%23E0A93B'/%3E%3Cpath d='M130 110l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' fill='%23D9709E'/%3E%3Ccircle cx='95' cy='45' r='2' fill='%235E6B22'/%3E%3Ccircle cx='50' cy='140' r='1.6' fill='%238A9A3B'/%3E%3Cpath d='M150 30c6 0 6 8 0 8s-8-10 2-12 14 10 4 16' fill='none' stroke='%23E0A93B' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E")}
+body{margin:0;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg opacity='.38'%3E%3Cpath d='M30 22l2.5 7.5L40 32l-7.5 2.5L30 42l-2.5-7.5L20 32l7.5-2.5z' fill='%23FFC93C'/%3E%3Cpath d='M140 120l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z' fill='%23FF8FB1'/%3E%3Ccircle cx='100' cy='45' r='3' fill='%2367D5C4'/%3E%3Ccircle cx='55' cy='150' r='2.5' fill='%23B4A2F5'/%3E%3Cpath d='M165 35c6 0 6 8 0 8s-8-10 2-12 14 10 4 16' fill='none' stroke='%23FF9B54' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E")}
 h1,h2,.num,.fr{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:700;font-variation-settings:"SOFT" 100,"WONK" 1}
 a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .band{padding:clamp(18px,3vw,40px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
@@ -38,6 +38,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-12deg)}100%{transform:scale(1)}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.head h1{font-family:"Young Serif",Georgia,serif!important;font-style:normal!important;font-weight:400!important;font-variation-settings:normal!important;letter-spacing:-.01em}
 </style>
 <script>try{if(localStorage.getItem("tlse-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
@@ -51,7 +52,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 .mode svg{width:18px;height:18px}
 .brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px)}
 .brand svg{width:clamp(56px,7.5vw,92px);height:auto;flex:none;border-radius:22%;box-shadow:3px 3px 0 var(--shade);transform:rotate(-4deg)}
-.head h1{font-size:clamp(42px,7vw,80px);line-height:.95;margin:0;color:var(--acc);letter-spacing:-.01em}
+.head h1{font-size:clamp(42px,7vw,80px);line-height:.95;margin:0;color:#CC2A63;letter-spacing:-.01em}
 .hook{margin:0 0 6px;font-weight:700;font-size:clamp(19px,2.2vw,24px);color:var(--ink)}
 .hook::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;background:#D9A53A;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);vertical-align:2px}
 .line{margin:0;max-width:60ch;color:var(--mut);font-size:17px}
@@ -71,7 +72,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary
 </style>
 <div class="top" aria-hidden="true"><div class="trk"><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i><span>théâtre</span><i aria-hidden="true"></i><span>concerts</span><i aria-hidden="true"></i><span>conf’</span><i aria-hidden="true"></i><span>débats</span><i aria-hidden="true"></i><span>cafés philo</span><i aria-hidden="true"></i><span>expos</span><i aria-hidden="true"></i><span>ciné-débats</span><i aria-hidden="true"></i><span>danse</span><i aria-hidden="true"></i><span>lectures</span><i aria-hidden="true"></i><span>sciences</span><i aria-hidden="true"></i><span>scènes ouvertes</span><i aria-hidden="true"></i><span>rencontres</span><i aria-hidden="true"></i></div></div>
 <header class="band head"><div class="wrap">
-  <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#A3245E"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><button type="button" class="mode" id="modeBtn"></button></div>
+  <div class="htop"><div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#CC2A63"/><path d="M38 46c0-17 11-26 22-26s22 8 22 20c0 13-11 18-18 24-4 4-5 7-5 12" fill="none" stroke="#FFFAF7" stroke-width="10" stroke-linecap="round"/><g transform="translate(63 62) rotate(-25) scale(.9)"><path d="M0 0c6-10 18-12 24-8-4 9-16 13-24 8z" fill="#C8D48A"/><path d="M2 -1c7-4 13-6 19-7" stroke="#8A9A3B" stroke-width="1.2" fill="none"/></g><g transform="translate(59 95) scale(.82)"><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(0) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(72) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(144) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(216) translate(0 -9)"/><ellipse rx="6.5" ry="9" fill="#F9C3DA" transform="rotate(288) translate(0 -9)"/><circle r="5.5" fill="#F6DE9A"/></g></svg><h1>La Curieuse</h1></div><button type="button" class="mode" id="modeBtn"></button></div>
   <p class="hook">Ta pote qui connaît tous les bons plans culture.</p>
   <p class="line">Théâtre, concerts, conf’ et débats à Toulouse, gratuits ou à 20 € max. On épluche les agendas pour que tu n’aies plus d’excuse.</p>
   <p class="meta"><span id="stamp">Chargement de l'agenda…</span><span class="k" id="kpis"></span></p>
@@ -134,7 +135,7 @@ input[type=date]{min-width:150px}
 .ev.hl{outline:3px solid var(--acc);outline-offset:2px}
 .evh{display:grid;grid-template-columns:62px minmax(0,1fr) 44px 20px;grid-template-areas:"tm mn sp ch";gap:12px;align-items:center;padding:12px 14px 12px 16px;cursor:pointer;list-style:none}
 .evh::-webkit-details-marker{display:none}
-.tm{grid-area:tm;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:18px;line-height:1.1;color:var(--moss);white-space:nowrap}
+.tm{grid-area:tm;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:18px;line-height:1.1;color:var(--moss);white-space:nowrap}
 .tm small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;font-weight:500;color:var(--mut)}
 .mn{grid-area:mn}
 .tt{display:block;font-weight:600;font-size:17px;line-height:1.3}
@@ -261,13 +262,32 @@ details[open] ~ .star{top:9px;transform:none}
 .dh{display:flex!important;align-items:center;gap:12px}
 .tile{display:grid;grid-template-rows:auto 1fr;width:48px;border-radius:10px;overflow:hidden;background:var(--card);border:1.5px solid var(--acc);box-shadow:2px 2px 0 var(--shade);text-align:center;flex:none}
 .tm2{background:var(--acc);color:var(--onacc);font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 0;text-transform:lowercase}
-.td{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;line-height:1;padding:5px 0 6px;color:var(--ink)}
+.td{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:22px;line-height:1;padding:5px 0 6px;color:var(--ink)}
 .dt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .wd{font-weight:700;font-size:18px;color:var(--ink)}
 .rel{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--cream);color:var(--oncream)}
 .rel.vac{background:var(--tint);color:var(--ontint)}
 @media(max-width:600px){.tile{width:44px}.td{font-size:20px}.wd{font-size:16.5px}}
 .cd{font-family:"Instrument Sans",sans-serif;font-weight:700;color:var(--acc)}
+/* palette « blanc multicolore » : couleur vive pour le décor, teinte foncée (contraste AA) pour le texte */
+.th-c-scene{--tc:#FF4F8B;--tct:#CC2A63}.th-c-musique{--tc:#1FC2AE;--tct:#0F7A6E}.th-c-idees{--tc:#9BC53D;--tct:#5E7A10}.th-c-societe{--tc:#FFA62B;--tct:#A85700}
+.ev{border-top:5px solid var(--tc,#FF4F8B)}
+:root:not([data-mode=dark]) .ev{box-shadow:0 2px 0 var(--shade),0 8px 20px -12px rgba(36,33,43,.22)}
+:root:not([data-mode=dark]) .ev .cd{color:var(--tct,#CC2A63)}
+.day:nth-child(4n+1) .tile{--acc:#CC2A63}.day:nth-child(4n+2) .tile{--acc:#0F7A6E}.day:nth-child(4n+3) .tile{--acc:#A85700}.day:nth-child(4n) .tile{--acc:#6A47D6}
+:root[data-mode=dark] .day .tile{--acc:#F4A3C4}
+:root:not([data-mode=dark]) .day{border-top-color:#E9D3DA}
+.quick [data-q=tonight]{border-color:#9C86F0}.quick [data-q=weekend]{border-color:#1FC2AE}.quick [data-q=free]{border-color:#FFC93C}.quick [data-q=fav]{border-color:#FF8FB1}
+.quick .chip[aria-pressed=true]{border-color:var(--acc)}
+:root:not([data-mode=dark]) .top{background:linear-gradient(90deg,#F9E1EA,#DDF0EC,#F8EBCB,#E9E3F7)}
+:root[data-mode=dark] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg opacity='.22'%3E%3Cpath d='M30 22l2.5 7.5L40 32l-7.5 2.5L30 42l-2.5-7.5L20 32l7.5-2.5z' fill='%23FFC93C'/%3E%3Cpath d='M140 120l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z' fill='%23FF8FB1'/%3E%3Ccircle cx='100' cy='45' r='2.5' fill='%2367D5C4'/%3E%3Ccircle cx='55' cy='150' r='2' fill='%23B4A2F5'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-mode=dark] .top{background:linear-gradient(90deg,#3A2438,#1F3A38,#3A3220,#2E2648)}
+:root[data-mode=dark] .day{border-top-color:var(--line)}
+/* sans séparateurs : l'espace et les dates suffisent */
+.day,:root:not([data-mode=dark]) .day,:root[data-mode=dark] .day{border-top:0!important;padding-top:0!important}
+.list{gap:clamp(26px,3.4vw,40px)!important}
+.bar{border-bottom:0!important}
+.pager{border-top:0!important}
 /* ===== téléphone uniquement : version épurée, aérée ===== */
 @media(max-width:600px){
   .band{padding-inline:18px}
@@ -416,7 +436,7 @@ function card(o){
   const same=expo?[]:e.s.filter(s=>s[0]===o.d&&s[1]!==o.a).map(s=>hm(s[1]));
   const flag=e.r==='complet'?'<span class="flag full">Complet</span>':'';const dot=isNew(e)?'<i class="nd" title="Nouveau depuis votre dernière visite" aria-label="Nouveau"></i>':'';
   const dl=o.d===TODAY?'Aujourd’hui':o.d===add(TODAY,1)?'Demain':fd(o.d,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,c=>c.toUpperCase());const tm=expo?'Expo · jusqu’au '+esc(fd(e.to,{day:'numeric',month:'short'})):'<span class="cd">'+esc(dl)+'</span>'+(o.a?' · '+hm(o.a):' · horaire à voir');
-  return `<div class="ev" id="${esc(domId(k))}" data-k="${esc(k)}"><details class="evd"${openK.has(k)?' open':''}><summary class="evh">
+  return `<div class="ev th-c-${esc(e.th[0]||'idees')}" id="${esc(domId(k))}" data-k="${esc(k)}"><details class="evd"${openK.has(k)?' open':''}><summary class="evh">
   <span class="tm">${tm}</span><span class="mn"><span class="tt">${dot}${esc(e.t)}</span><span class="sb">${esc(e.mode==='online'?'En ligne':e.v.split(',')[0])} · <b class="pr">${esc(priceShort(e))}</b>${flag}</span></span><span class="mo"><span class="m1">Détails</span><span class="m2">Réduire</span>${CHEV}</span></summary>
   <div class="evmore"><p class="desc">${esc(e.d)}</p>
   <p class="info"><b>${o.a?hm(o.a)+(o.b?' → '+hm(o.b):''):expo?'Jusqu’au '+esc(fd(e.to,{day:'numeric',month:'long'})):'Horaire non communiqué'}</b>${e.tc?' (à confirmer)':''} · ${esc(e.v)}${e.mode==='hybride'?' · aussi en visio':''}</p>
