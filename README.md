@@ -5,7 +5,7 @@
 **Ta pote qui connaît tous les bons plans culture.**
 Théâtre, concerts, conf’ et débats à Toulouse, de quoi remplir tes soirées sans vider ton porte-monnaie.
 
-👉 **[Ouvrir l’agenda](https://safwa17.github.io/SocialSaf/)**
+👉 **[Ouvrir l’agenda](https://safwa17.github.io/la-curieuse/)**
 
 ---
 

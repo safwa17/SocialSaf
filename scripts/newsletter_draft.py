@@ -25,7 +25,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-SITE = "https://safwa17.github.io/SocialSaf/"
+SITE = "https://safwa17.github.io/la-curieuse/"
 ROOT = Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("Europe/Paris")
 API = "https://api.buttondown.com/v1/emails"
